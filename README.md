@@ -4,6 +4,14 @@
 
 > **สถานะ:** วางโครงสร้างโปรเจกต์ (ยังไม่มีโค้ด) — README นี้คือแผนผังที่ทีมจะยึดตอนเริ่มเขียนจริง
 
+## เอกสารโปรเจกต์
+
+| เอกสาร | เนื้อหา |
+|---|---|
+| [SE_UserStories](https://docs.google.com/document/d/1plhlzZAKj6Zex8Mr9FaW9SY98sN3jXzNuKEFhY0lH6M/edit?tab=t.0) | ภาพรวม ปัญหา กลุ่มผู้ใช้ Persona ขอบเขต (5.1–5.4) และ User Stories |
+| [Backlog](https://docs.google.com/document/d/1RhW2_cG0OiwftSxXBV2aZrWVmKeRLYFyMNuaZuhWY5U/edit?tab=t.0) | Product Backlog, MoSCoW, Acceptance Criteria, NFR และ Product Goal |
+| [docs/decisions/001-spec-alignment.md](docs/decisions/001-spec-alignment.md) | จุดที่ปรับเอกสารกับดีไซน์ให้ตรงกัน |
+
 ---
 
 ## ภาพรวม
