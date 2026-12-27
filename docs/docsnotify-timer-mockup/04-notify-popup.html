@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>04 Notification Popup</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="nav-bar">
+    <a href="03-settings.html">03 ตั้งค่า</a>
+    <a href="04-notify-popup.html" class="active">04 Popup แจ้งเตือน</a>
+    <a href="05-timer-popup.html">05 Popup จับเวลา</a>
+  </nav>
+
+  <div class="card">
+    <div class="card-header" style="background:var(--purple-soft); color:#6741d9;">
+      04 ตัวอย่าง Notification Popup
+    </div>
+    <div class="card-body">
+      <div class="popup-card pink">
+        <div class="mascot">
+          <div class="mascot-badge">!</div>
+          <div class="mascot-eyes"><span>•</span><span>•</span></div>
+        </div>
+        <div style="flex:1">
+          <div style="font-weight:700; font-size:14px;">อย่าลืมดื่มน้ำนะ!</div>
+          <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">ถึงเวลาเติมความสดชื่นแล้ว</div>
+          <button class="btn-primary" style="padding:5px 14px; font-size:12px;">รับทราบ</button>
+        </div>
+      </div>
+
+      <div class="popup-card purple">
+        <div class="mascot">
+          <div class="mascot-badge">!</div>
+          <div class="mascot-eyes"><span>•</span><span>•</span></div>
+          <div style="font-size:9px; color:#ff85a2;">◡</div>
+        </div>
+        <div style="flex:1">
+          <div style="font-weight:700; font-size:14px;">ถึงเวลายืดเหยียดแล้ว!</div>
+          <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">ลุกเดินหรือหมุนไหล่สัก 2 นาทีนะ</div>
+          <button class="btn-primary" style="padding:5px 14px; font-size:12px;">รับทราบ</button>
+        </div>
+      </div>
+
+      <div class="popup-card yellow">
+        <div class="mascot">
+          <div class="mascot-badge" style="background:var(--pink);">★</div>
+          <div class="mascot-eyes"><span>^</span><span>^</span></div>
+        </div>
+        <div style="flex:1">
+          <div style="font-weight:700; font-size:14px;">พักสายตาหน่อยเร็ว</div>
+          <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">มองออกไปไกลๆ 20 วินาที</div>
+          <button class="btn-primary" style="padding:5px 14px; font-size:12px;">รับทราบ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
