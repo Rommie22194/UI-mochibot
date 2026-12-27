@@ -1,0 +1,23 @@
+import type { WindowName } from './contracts';
+import { inTauri } from './tauri';
+
+export async function openWindow(name: WindowName): Promise<void> {
+  if (inTauri) {
+    const { WebviewWindow } = await import('@tauri-apps/api/webviewWindow');
+    const win = await WebviewWindow.getByLabel(name);
+    await win?.show();
+    await win?.unminimize();
+    await win?.setFocus();
+    return;
+  }
+  window.open(`/src/windows/${name}/index.html`, name, 'width=900,height=700');
+}
+
+export async function closeWindow(name: WindowName): Promise<void> {
+  if (inTauri) {
+    const { WebviewWindow } = await import('@tauri-apps/api/webviewWindow');
+    await (await WebviewWindow.getByLabel(name))?.hide();
+    return;
+  }
+  if (window.name === name) window.close();
+}

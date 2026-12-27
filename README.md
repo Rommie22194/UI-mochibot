@@ -2,7 +2,7 @@
 
 **Desktop Pet + AI Assistant บน Windows** — เพื่อนคู่หน้าจอที่ช่วยคลายเหงาและแบ่งเบาภาระงาน คุยได้ แสดงสีหน้าท่าทางได้ คอยแจ้งเตือน จับเวลา สั่งเปิดแอป/เว็บ และชวนเล่นมินิเกม
 
-> **สถานะ:** วางโครงสร้างโปรเจกต์ (ยังไม่มีโค้ด) — README นี้คือแผนผังที่ทีมจะยึดตอนเริ่มเขียนจริง
+> **สถานะ:** มีฐานโปรเจกต์ (T0) แล้ว ทุกหน้าต่างยังเป็นหน้า TODO รอแต่ละงานตาม [แผนแบ่งงาน](docs/work-plan.md)
 
 ## เอกสารโปรเจกต์
 
@@ -169,22 +169,30 @@ UI-mochibot/
 
 ## ดีไซน์
 
-- ไฟล์ Penpot: **MochiBot_UI** (Page 1) — 14 boards (00 Style Guide → 08c หมากฮอส)
+- ไฟล์ Penpot: **MochiBot_UI** (Page 1) — 15 boards (00 Style Guide → 08c หมากฮอส)
 - โทนพาสเทล · ตัวละครโมจิกลม ๆ มีใบไม้มินต์
 
 ---
 
 ## ข้อตกลงของทีม (เบื้องต้น)
 
-- **Branch:** `main` = เวอร์ชันที่ใช้งานได้ · ทำงานใน `feature/<ชื่อฟีเจอร์>` เช่น `feature/us-07-chat` แล้วเปิด Pull Request
+- **Branch:** `main` = เวอร์ชันที่ใช้งานได้ · ทำงานใน `feature/t<เลข>-<ชื่อ>` เช่น `feature/t3-timer` แล้วเปิด Pull Request
 - **Definition of Done:** ผ่าน Acceptance Criteria ทั้งกรณีปกติและกรณีผิดพลาด + ผ่าน NFR ของ story นั้น
 - **ห้าม commit:** API Key หรือไฟล์ `.env` ใด ๆ
 
 ---
 
-## ขั้นตอนถัดไป
+## เริ่มพัฒนา
 
-1. Setup โปรเจกต์ Tauri + TypeScript ตามโครงด้านบน
-2. ใส่ design tokens จาก Style Guide ลง `src/styles/`
-3. Sprint แรกทำชุด MVP: ตัวละคร → US-07 แชต → US-02/05 แจ้งเตือน → US-11 Pomodoro → US-03 เปิดแอป
-4. Sprint ถัดไป: มินิเกม (US-01, US-08) → US-12 → Could (US-04, US-09)
+ต้องมี Node.js 20 ขึ้นไป, Rust (rustup) และ Visual Studio Build Tools (C++) สำหรับ Tauri บน Windows
+
+```powershell
+npm install
+npm run dev      # เปิดในเบราว์เซอร์ที่ http://localhost:1420/src/windows/character/index.html (ไม่ต้องมี Rust)
+npm run app      # เปิดเป็นแอป Tauri จริง
+npm test         # unit test
+npm run typecheck
+```
+
+- กด **Ctrl+Shift+D** ในหน้าต่างไหนก็ได้ เพื่อเปิด Demo panel: จำลองไม่มีเน็ต / ไม่พบไมค์ / ปิดเสียงเครื่อง และยิง event แจ้งเตือน / จับเวลา
+- ไฟล์กลางที่ใช้ร่วมกันอยู่ใน `src/services/` (สัญญา, store, event, หน้าต่าง), `src/components/`, `src/character/`, `src/styles/` ดูกติกาการแก้ใน [docs/work-plan.md](docs/work-plan.md)

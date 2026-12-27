@@ -1,0 +1,49 @@
+:root {
+  --c-bg: #fff7fb;
+  --c-surface: #ffffff;
+  --c-line: #f0dde8;
+  --c-text: #3d3550;
+  --c-sub: #7c7391;
+  --c-pink: #ff8fb1;
+  --c-pink-l: #ffe3ec;
+  --c-pink-d: #e8638c;
+  --c-mint: #7fd6c0;
+  --c-mint-l: #ddf6ef;
+  --c-lav: #b9a4ff;
+  --c-lav-l: #eee8ff;
+  --c-yel: #ffd978;
+  --c-yel-l: #fff4d6;
+  --c-err: #e5484d;
+  --c-err-l: #ffe8ea;
+  --c-ok: #2fa37f;
+  --c-ok-l: #e2f7ef;
+  --c-dark: #2b2440;
+  --c-mochi: #fff1f5;
+  --c-mochi-s: #f6c9d8;
+  --c-disabled: #eee9ee;
+  --c-disabled-text: #b4acb8;
+
+  --font: 'Leelawadee UI', 'Noto Sans Thai', 'Prompt', Tahoma, sans-serif;
+  --font-emoji: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  --fs-xs: 13px;
+  --fs-sm: 15px;
+  --fs-md: 16px;
+  --fs-lg: 19px;
+  --fs-xl: 24px;
+  --fs-2xl: 32px;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+
+  --r-sm: 10px;
+  --r-md: 18px;
+  --r-pill: 999px;
+
+  --tap: 40px;
+  --shadow: 2px 8px 24px rgb(176 122 154 / 18%);
+}

@@ -1,0 +1,218 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-width: var(--tap);
+  min-height: 44px;
+  padding: 0 var(--sp-5);
+  border: 1.5px solid transparent;
+  border-radius: var(--r-pill);
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:disabled {
+  background: var(--c-disabled);
+  color: var(--c-disabled-text);
+  cursor: not-allowed;
+}
+.btn--primary {
+  background: var(--c-pink);
+  color: #fff;
+}
+.btn--secondary {
+  background: var(--c-surface);
+  color: var(--c-pink-d);
+  border-color: var(--c-pink);
+}
+.btn--mint {
+  background: var(--c-mint);
+  color: #fff;
+}
+.btn--ghost {
+  background: var(--c-bg);
+  color: var(--c-sub);
+  border-color: var(--c-line);
+}
+.btn--danger {
+  background: var(--c-err);
+  color: #fff;
+}
+.btn--lav {
+  background: var(--c-lav);
+  color: #fff;
+}
+
+.chip {
+  min-height: var(--tap);
+  padding: 0 var(--sp-4);
+  border: 1.5px solid var(--c-line);
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+.chip[aria-pressed='true'] {
+  background: var(--c-pink);
+  border-color: var(--c-pink);
+  color: #fff;
+}
+
+.toggle {
+  position: relative;
+  width: 52px;
+  height: 30px;
+  border: 0;
+  border-radius: 15px;
+  background: #ddd6df;
+  cursor: pointer;
+}
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+.toggle[aria-checked='true'] {
+  background: var(--c-mint);
+}
+.toggle[aria-checked='true']::after {
+  transform: translateX(22px);
+}
+
+.field {
+  display: grid;
+  gap: var(--sp-2);
+}
+.field__label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.field__input {
+  min-height: 44px;
+  padding: 0 var(--sp-4);
+  border: 1.5px solid var(--c-line);
+  border-radius: var(--r-sm);
+  background: var(--c-surface);
+}
+.field__input:focus {
+  outline: 2px solid var(--c-pink);
+  outline-offset: 1px;
+}
+.field--error .field__input {
+  border-color: var(--c-err);
+  background: var(--c-err-l);
+}
+.field__error {
+  color: var(--c-err);
+  font-size: var(--fs-xs);
+}
+.field__error:empty {
+  display: none;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: var(--sp-1);
+  border-radius: var(--r-pill);
+  background: var(--c-pink-l);
+}
+.segmented button {
+  min-height: 36px;
+  padding: 0 var(--sp-4);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+}
+.segmented button[aria-selected='true'] {
+  background: var(--c-surface);
+  color: var(--c-pink-d);
+}
+
+.bubble {
+  max-width: 70%;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1.5px solid var(--c-line);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  line-height: 1.5;
+}
+.bubble--user {
+  margin-left: auto;
+  border-color: transparent;
+  background: var(--c-pink-l);
+}
+
+.window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--c-bg);
+}
+.window__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--c-line);
+  background: var(--c-surface);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.window__title {
+  flex: 1;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+.window__body {
+  flex: 1;
+  overflow: auto;
+  padding: var(--sp-5);
+}
+
+.popup-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+  border: 2px solid var(--accent, var(--c-pink));
+  border-top-width: 10px;
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  box-shadow: var(--shadow);
+}
+.popup-card__kicker {
+  color: var(--c-sub);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.popup-card__title {
+  margin: var(--sp-2) 0;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+.popup-card__actions {
+  display: flex;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+}
+.popup-card__close {
+  position: absolute;
+  top: var(--sp-2);
+  right: var(--sp-2);
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  background: none;
+  color: var(--c-sub);
+  cursor: pointer;
+}
