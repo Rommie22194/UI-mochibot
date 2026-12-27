@@ -1,6 +1,4 @@
-
 export type MochiMood = 'thinking' | 'happy' | 'surprised' | 'sad';
-
 
 export interface MochiGuessEntry {
   key: string;
@@ -26,19 +24,16 @@ function buildEmojiKey(emojis: string[]): string {
     .join('+');
 }
 
-
 export function findMochiGuess(emojis: string[]): MochiGuessEntry {
   const normalizedKey = buildEmojiKey(emojis);
-  const matched = MOCHI_GUESS_TABLE.find(
-    (entry) => buildEmojiKey(entry.emojis) === normalizedKey
-  );
+  const matched = MOCHI_GUESS_TABLE.find((entry) => buildEmojiKey(entry.emojis) === normalizedKey);
 
   return (
     matched ?? {
-      key: normalizedKey || "EMPTY",
+      key: normalizedKey || 'EMPTY',
       emojis,
-      guess: "อืม... เหมือนจะเป็นเรื่องสนุกนะ แต่ขอลองทายใหม่อีกที!",
-      mood: "thinking",
+      guess: 'อืม... เหมือนจะเป็นเรื่องสนุกนะ แต่ขอลองทายใหม่อีกที!',
+      mood: 'thinking',
     }
   );
 }

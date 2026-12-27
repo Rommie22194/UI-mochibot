@@ -135,7 +135,10 @@ export const mount: MountGame = (root, exit) => {
 
     const header = h(
       'div',
-      { style: 'display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;' },
+      {
+        style:
+          'display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;',
+      },
       h(
         'div',
         {},
@@ -168,13 +171,7 @@ export const mount: MountGame = (root, exit) => {
         const isSelected = selected?.row === r && selected?.col === c;
         const isTarget = targets.has(`${r},${c}`);
 
-        const bg = isTarget
-          ? '#86efac'
-          : isSelected
-            ? '#fde047'
-            : dark
-              ? '#475569'
-              : '#f1f5f9';
+        const bg = isTarget ? '#86efac' : isSelected ? '#fde047' : dark ? '#475569' : '#f1f5f9';
 
         const label = piece
           ? `${piece.side === 'player' ? '🔴' : '⚪'}${piece.king ? STRINGS.kingBadge : ''}`
@@ -199,7 +196,8 @@ export const mount: MountGame = (root, exit) => {
     const grid = h(
       'div',
       {
-        style: 'display:grid;grid-template-columns:repeat(8, 48px);gap:0;border:2px solid #334155;width:fit-content;margin:10px auto;',
+        style:
+          'display:grid;grid-template-columns:repeat(8, 48px);gap:0;border:2px solid #334155;width:fit-content;margin:10px auto;',
       },
       ...cells,
     );
@@ -207,7 +205,10 @@ export const mount: MountGame = (root, exit) => {
     const endBanner = winner
       ? h(
           'div',
-          { style: 'display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;' },
+          {
+            style:
+              'display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;',
+          },
           h('strong', {}, statusText),
           Button(STRINGS.restart, restart),
         )
@@ -220,7 +221,9 @@ export const mount: MountGame = (root, exit) => {
         header,
         h('div', { style: 'text-align:center;font-weight:600;' }, statusText),
         grid,
-        message ? h('div', { style: 'text-align:center;color:#b91c1c;margin-top:6px;' }, message) : '',
+        message
+          ? h('div', { style: 'text-align:center;color:#b91c1c;margin-top:6px;' }, message)
+          : '',
         endBanner,
       ),
     );
