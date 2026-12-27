@@ -11,6 +11,7 @@
 | [SE_UserStories](https://docs.google.com/document/d/1plhlzZAKj6Zex8Mr9FaW9SY98sN3jXzNuKEFhY0lH6M/edit?tab=t.0) | ภาพรวม ปัญหา กลุ่มผู้ใช้ Persona ขอบเขต (5.1–5.4) และ User Stories |
 | [Backlog](https://docs.google.com/document/d/1RhW2_cG0OiwftSxXBV2aZrWVmKeRLYFyMNuaZuhWY5U/edit?tab=t.0) | Product Backlog, MoSCoW, Acceptance Criteria, NFR และ Product Goal |
 | [docs/decisions/001-spec-alignment.md](docs/decisions/001-spec-alignment.md) | จุดที่ปรับเอกสารกับดีไซน์ให้ตรงกัน |
+| [docs/onboarding.md](docs/onboarding.md) | เริ่มต้นใช้งานสำหรับสมาชิกทีม: ติดตั้ง รัน แตก branch ส่ง PR |
 | [docs/work-plan.md](docs/work-plan.md) | แบ่งงานทำ UI Prototype (ยังไม่ต่อ AI) แบบเจ้าของโฟลเดอร์ใครโฟลเดอร์มัน |
 
 ---
@@ -183,6 +184,8 @@ UI-mochibot/
 ---
 
 ## เริ่มพัฒนา
+
+สมาชิกทีมที่เพิ่งเริ่ม อ่านขั้นตอนเต็มที่ [docs/onboarding.md](docs/onboarding.md)
 
 ต้องมี Node.js 20 ขึ้นไป, Rust (rustup) และ Visual Studio Build Tools (C++) สำหรับ Tauri บน Windows
 
