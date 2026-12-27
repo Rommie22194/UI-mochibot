@@ -10,7 +10,26 @@ export function nextMoleIndex(current: number, random: () => number = Math.rando
   return (current + offset) % HOLE_COUNT;
 }
 
-/** A hit scores one point only when the selected hole contains the mole. */
-export function scoreHit(score: number, selectedHole: number, moleHole: number): number {
-  return selectedHole === moleHole ? score + 1 : score;
+export interface MoleBoard {
+  score: number;
+  /** Hole the mole is showing in, or null after it was hit and before it pops up again. */
+  mole: number | null;
+  /** Last hole the mole used, so the next one is always a different hole. */
+  last: number;
+}
+
+export function newBoard(random: () => number = Math.random): MoleBoard {
+  const hole = Math.floor(random() * HOLE_COUNT);
+  return { score: 0, mole: hole, last: hole };
+}
+
+/** Hitting the mole scores one point and hides it, so each appearance scores only once. */
+export function whack(board: MoleBoard, hole: number): MoleBoard {
+  return board.mole === hole ? { ...board, score: board.score + 1, mole: null } : board;
+}
+
+/** The mole pops up in a different hole. */
+export function popUp(board: MoleBoard, random: () => number = Math.random): MoleBoard {
+  const hole = nextMoleIndex(board.last, random);
+  return { ...board, mole: hole, last: hole };
 }

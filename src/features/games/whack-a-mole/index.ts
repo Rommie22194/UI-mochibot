@@ -1,12 +1,11 @@
 import { Button, h } from '../../../components';
 import { Mochi } from '../../../character';
 import type { MountGame } from '../registry';
-import { HOLE_COUNT, nextMoleIndex, ROUND_SECONDS, scoreHit } from './rules';
+import { HOLE_COUNT, newBoard, popUp, ROUND_SECONDS, whack } from './rules';
 
 export const mount: MountGame = (root, exit) => {
-  let score = 0;
   let secondsLeft = ROUND_SECONDS;
-  let activeHole = Math.floor(Math.random() * HOLE_COUNT);
+  let board = newBoard();
   let status: 'playing' | 'finished' = 'playing';
   let tickTimer: ReturnType<typeof setInterval> | undefined;
   let moleTimer: ReturnType<typeof setInterval> | undefined;
@@ -31,9 +30,8 @@ export const mount: MountGame = (root, exit) => {
   };
 
   const hit = (hole: number) => {
-    if (status !== 'playing' || hole !== activeHole) return;
-    // Every successful hit scores, including repeated hits on the same mole.
-    score = scoreHit(score, hole, activeHole);
+    if (status !== 'playing' || hole !== board.mole) return;
+    board = whack(board, hole);
     feedback = '+1';
     if (feedbackTimer) clearTimeout(feedbackTimer);
     feedbackTimer = setTimeout(() => {
@@ -53,16 +51,15 @@ export const mount: MountGame = (root, exit) => {
 
     moleTimer = setInterval(() => {
       if (status !== 'playing') return;
-      activeHole = nextMoleIndex(activeHole);
+      board = popUp(board);
       render();
     }, 850);
   };
 
   const restart = () => {
     stopTimers();
-    score = 0;
     secondsLeft = ROUND_SECONDS;
-    activeHole = Math.floor(Math.random() * HOLE_COUNT);
+    board = newBoard();
     status = 'playing';
     feedback = '';
     render();
@@ -97,7 +94,7 @@ export const mount: MountGame = (root, exit) => {
             'div',
             { class: 'wam-final-score' },
             h('span', {}, 'คะแนนที่ทำได้'),
-            h('strong', {}, String(score)),
+            h('strong', {}, String(board.score)),
           ),
           h(
             'div',
@@ -110,11 +107,11 @@ export const mount: MountGame = (root, exit) => {
       return;
     }
 
-    const board = h(
+    const grid = h(
       'div',
       { class: 'wam-board', role: 'group', 'aria-label': 'กระดานตีตุ่น 3 คูณ 3' },
       ...Array.from({ length: HOLE_COUNT }, (_, index) => {
-        const isActive = index === activeHole;
+        const isActive = index === board.mole;
         const button = h(
           'button',
           {
@@ -151,7 +148,7 @@ export const mount: MountGame = (root, exit) => {
               h('span', { class: 'wam-live-dot' }, '● กำลังเล่น'),
               h('span', { class: 'wam-instruction' }, 'แตะตัว Mochi เพื่อรับ +1 คะแนน'),
             ),
-            board,
+            grid,
             h('div', { class: 'wam-feedback', 'aria-live': 'polite' }, feedback || 'สู้ ๆ นะ!'),
           ),
           h(
@@ -161,7 +158,7 @@ export const mount: MountGame = (root, exit) => {
               'div',
               { class: 'wam-stat-card wam-score-card' },
               h('span', { class: 'wam-stat-label' }, 'คะแนนของคุณ'),
-              h('strong', { class: 'wam-score', 'aria-live': 'polite' }, String(score)),
+              h('strong', { class: 'wam-score', 'aria-live': 'polite' }, String(board.score)),
               h('span', { class: 'wam-stat-note' }, '⭐ ทุกครั้งที่ตีโดน +1'),
             ),
             h(
