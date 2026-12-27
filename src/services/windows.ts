@@ -30,3 +30,17 @@ export async function quitApp(): Promise<void> {
   }
   window.close();
 }
+
+const INTERACTIVE = 'button, a, input, select, textarea, [role="switch"], [role="tab"]';
+
+/** Lets the user move the window by dragging `el` or anything inside it, except controls. */
+export function makeDraggable<T extends HTMLElement>(el: T): T {
+  el.style.cursor = 'grab';
+  el.addEventListener('pointerdown', async (e) => {
+    if (e.button !== 0 || (e.target as Element).closest(INTERACTIVE)) return;
+    if (!inTauri) return;
+    const { getCurrentWindow } = await import('@tauri-apps/api/window');
+    await getCurrentWindow().startDragging();
+  });
+  return el;
+}
