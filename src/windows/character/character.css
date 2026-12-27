@@ -23,7 +23,7 @@
   cursor: grab;
   touch-action: none;
 }
-.pet svg {
+.pet img {
   display: block;
   animation: breathe 3s ease-in-out infinite;
   transform-origin: bottom;
@@ -31,11 +31,11 @@
 .pet.flip {
   transform: scaleX(-1);
 }
-.pet[data-state='walk'] svg {
+.pet[data-state='walk'] img {
   animation: hop 0.5s ease-in-out infinite;
 }
-.pet[data-state='greet'] svg,
-.pet[data-state='alert'] svg {
+.pet[data-state='greet'] img,
+.pet[data-state='alert'] img {
   animation: hop 0.6s ease-in-out 4;
 }
 .menu {
@@ -94,7 +94,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pet svg {
+  .pet img {
     animation: none !important;
   }
 }

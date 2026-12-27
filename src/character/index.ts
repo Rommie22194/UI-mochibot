@@ -1,2 +1,1 @@
-export { Mochi, setMood } from './Mochi';
-export { mochiSvg } from './mochiSvg';
+export { EMOTES, Mochi, setMood } from './Mochi';
