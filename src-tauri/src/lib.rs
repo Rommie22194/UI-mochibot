@@ -3,7 +3,7 @@ mod scheduler;
 mod tray;
 mod windows;
 
-use tauri::WindowEvent;
+use tauri::{Manager, WindowEvent};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -18,7 +18,9 @@ pub fn run() {
         })
         .on_window_event(|window, event| {
             if let WindowEvent::CloseRequested { api, .. } = event {
-                if window.label() != "character" {
+                if window.label() == "character" {
+                    window.app_handle().exit(0);
+                } else {
                     api.prevent_close();
                     let _ = window.hide();
                 }

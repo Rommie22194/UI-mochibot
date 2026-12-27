@@ -1,6 +1,6 @@
 import { h } from '../../components';
 import { Mochi } from '../../character';
-import { boot, openWindow, WINDOWS, type WindowName } from '../../services';
+import { boot, openWindow, quitApp, WINDOWS, type WindowName } from '../../services';
 
 const root = boot({ transparent: true });
 
@@ -25,6 +25,11 @@ root.append(
           { type: 'button', class: 'chip', onclick: () => void openWindow(w) },
           LABELS[w],
         ),
+      ),
+      h(
+        'button',
+        { type: 'button', class: 'chip', onclick: () => void quitApp() },
+        'ออกจากโปรแกรม',
       ),
     ),
     h('small', {}, 'TODO T1 · board 01'),

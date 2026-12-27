@@ -21,3 +21,12 @@ export async function closeWindow(name: WindowName): Promise<void> {
   }
   if (window.name === name) window.close();
 }
+
+export async function quitApp(): Promise<void> {
+  if (inTauri) {
+    const { invoke } = await import('@tauri-apps/api/core');
+    await invoke('quit_app');
+    return;
+  }
+  window.close();
+}
