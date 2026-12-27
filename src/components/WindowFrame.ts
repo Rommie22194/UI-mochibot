@@ -1,4 +1,4 @@
-import { closeWindow, makeDraggable } from '../services/windows';
+import { closeWindow, makeDraggable, minimizeWindow } from '../services/windows';
 import type { WindowName } from '../services/contracts';
 import { h } from './dom';
 
@@ -11,6 +11,16 @@ export function WindowFrame(name: WindowName, title: string, body: Node): HTMLDi
         'header',
         { class: 'window__bar' },
         h('span', { class: 'window__title' }, title),
+        h(
+          'button',
+          {
+            type: 'button',
+            class: 'btn btn--ghost',
+            'aria-label': 'ย่อหน้าต่าง',
+            onclick: () => void minimizeWindow(name),
+          },
+          '—',
+        ),
         h(
           'button',
           {

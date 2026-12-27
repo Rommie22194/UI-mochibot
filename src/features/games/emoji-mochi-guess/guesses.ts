@@ -1,4 +1,6 @@
-export type MochiMood = "thinking" | "happy" | "surprised" | "sad";
+
+export type MochiMood = 'thinking' | 'happy' | 'surprised' | 'sad';
+
 
 export interface MochiGuessEntry {
   key: string;
@@ -8,12 +10,12 @@ export interface MochiGuessEntry {
 }
 
 export const MOCHI_GUESS_TABLE: MochiGuessEntry[] = [
-  { key: "🍜+🌙", emojis: ["🍜", "🌙"], guess: "บะหมี่รอบดึก", mood: "happy" },
-  { key: "🎮+🔥", emojis: ["🎮", "🔥"], guess: "หัวร้อนเพราะเกม", mood: "surprised" },
-  { key: "📚+💤", emojis: ["📚", "💤"], guess: "อ่านหนังสือจนหลับ", mood: "thinking" },
-  { key: "☕+💻", emojis: ["☕", "💻"], guess: "โค้ดยาวจนเช้า", mood: "thinking" },
-  { key: "🌧️+🏠", emojis: ["🌧️", "🏠"], guess: "รถติดกลับบ้านไม่ได้", mood: "sad" },
-  { key: "🧋+🎉", emojis: ["🧋", "🎉"], guess: "ฉลองชานมไข่มุก", mood: "happy" },
+  { key: '🍜+🌙', emojis: ['🍜', '🌙'], guess: 'บะหมี่รอบดึก', mood: 'happy' },
+  { key: '🎮+🔥', emojis: ['🎮', '🔥'], guess: 'หัวร้อนเพราะเกม', mood: 'surprised' },
+  { key: '📚+💤', emojis: ['📚', '💤'], guess: 'อ่านหนังสือจนหลับ', mood: 'thinking' },
+  { key: '☕+💻', emojis: ['☕', '💻'], guess: 'โค้ดยาวจนเช้า', mood: 'thinking' },
+  { key: '🌧️+🏠', emojis: ['🌧️', '🏠'], guess: 'รถติดกลับบ้านไม่ได้', mood: 'sad' },
+  { key: '🧋+🎉', emojis: ['🧋', '🎉'], guess: 'ฉลองชานมไข่มุก', mood: 'happy' },
 ];
 
 function buildEmojiKey(emojis: string[]): string {
@@ -21,8 +23,9 @@ function buildEmojiKey(emojis: string[]): string {
     .map((item) => item.trim())
     .filter(Boolean)
     .sort()
-    .join("+");
+    .join('+');
 }
+
 
 export function findMochiGuess(emojis: string[]): MochiGuessEntry {
   const normalizedKey = buildEmojiKey(emojis);
