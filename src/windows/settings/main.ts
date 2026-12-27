@@ -9,7 +9,7 @@ type Tab = keyof typeof t.tabs;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
-let draft: Draft;
+const draft: Draft = load();
 let apiKey = '';
 let tab: Tab = 'sound';
 let keyStatus: keyof typeof t.keyStatus | '' = '';
@@ -19,7 +19,9 @@ const toggle = (path: string, label: string, on: boolean, disabled = false) =>
   `<label class="row">${label}<input type="checkbox" class="switch" data-bind="${path}" ${on ? 'checked' : ''} ${disabled ? 'disabled' : ''}></label>`;
 
 const options = (list: [string, string][], selected: string) =>
-  list.map(([v, l]) => `<option value="${v}" ${v === selected ? 'selected' : ''}>${l}</option>`).join('');
+  list
+    .map(([v, l]) => `<option value="${v}" ${v === selected ? 'selected' : ''}>${l}</option>`)
+    .join('');
 
 const mochi = (w: number) =>
   `<svg width="${w}" viewBox="0 0 100 90" aria-hidden="true"><path d="M50 18q-3-14 10-12" fill="none" stroke="#7ed6c1" stroke-width="4"/><path d="M50 18c26 0 36 26 36 48 0 14-14 18-36 18s-36-4-36-18c0-22 10-48 36-48z" fill="#fff0f5" stroke="#f6c6d6" stroke-width="2"/><g fill="#2b2540"><circle cx="38" cy="54" r="4"/><circle cx="62" cy="54" r="4"/></g><path d="M45 61q5 5 10 0" fill="none" stroke="#2b2540" stroke-width="2.5"/></svg>`;
@@ -35,16 +37,28 @@ const views: Record<Tab, () => string> = {
   },
   character: () => {
     const c = draft.character;
-    const sizes = (Object.keys(t.sizes) as Size[]).map((k, i) =>
-      `<button class="size ${k === c.size ? 'on' : ''}" data-size="${k}" aria-pressed="${k === c.size}">${mochi(60 + i * 18)}<span>${t.sizes[k]}</span></button>`).join('');
-    const dots = t.positions.map((p) =>
-      `<button class="dot" disabled aria-label="${p}" title="${p}"></button>`).join('');
+    const sizes = (Object.keys(t.sizes) as Size[])
+      .map(
+        (k, i) =>
+          `<button class="size ${k === c.size ? 'on' : ''}" data-size="${k}" aria-pressed="${k === c.size}">${mochi(60 + i * 18)}<span>${t.sizes[k]}</span></button>`,
+      )
+      .join('');
+    const dots = t.positions
+      .map((p) => `<button class="dot" disabled aria-label="${p}" title="${p}"></button>`)
+      .join('');
     return `<div class="cols"><div><p>${t.character.size}</p><div class="line">${sizes}</div><p>${t.character.position}</p><div class="screen">${dots}</div></div>
       <div>${toggle('character.roam', t.character.walk, c.roam)}${toggle('character.alwaysOnTop', t.character.onTop, c.alwaysOnTop)}${toggle('', t.character.hideFullscreen, false, true)}</div></div>`;
   },
   ai: () => {
     const bad = keyStatus === 'empty' || keyStatus === 'invalid' || keyStatus === 'offline';
-    return `<label class="field narrow">${t.ai.provider}<select data-bind="ai.provider">${options([['gemini', 'Gemini'], ['openai', 'OpenAI'], ['other', 'อื่น ๆ']], draft.ai.provider)}</select></label>
+    return `<label class="field narrow">${t.ai.provider}<select data-bind="ai.provider">${options(
+      [
+        ['gemini', 'Gemini'],
+        ['openai', 'OpenAI'],
+        ['other', 'อื่น ๆ'],
+      ],
+      draft.ai.provider,
+    )}</select></label>
       <label class="field mid">${t.ai.key}<input type="password" autocomplete="off" id="apiKey" value="${esc(apiKey)}" placeholder="${draft.ai.apiKeySet ? t.ai.keySet : ''}" class="${bad ? 'bad' : ''}"></label>
       <div class="line"><button class="outline" data-act="test" ${keyStatus === 'testing' ? 'disabled' : ''}>${t.ai.test}</button>
       <span role="status" class="${bad ? 'error' : keyStatus ? 'pill' : ''}">${keyStatus ? t.keyStatus[keyStatus] : ''}</span></div>
@@ -57,11 +71,19 @@ const views: Record<Tab, () => string> = {
       <div class="note warn">${t.quota.warn} ${q.dailyLimit}</div>`;
   },
   apps: () => {
-    const rows = draft.apps.map((a) =>
-      `<div class="app"><b>${esc(a.name)}</b><small>${esc(a.target)}</small><span class="pill ${a.kind}">${t.apps[a.kind]}</span>
-      ${a.builtIn ? '<span></span>' : `<button class="del" data-del="${a.id}" aria-label="${t.apps.remove} ${esc(a.name)}">${t.apps.remove}</button>`}</div>`).join('');
-    const seg = (['web', 'program'] as const).map((k) =>
-      `<button class="${k === form.type ? 'on' : ''}" data-type="${k}" aria-pressed="${k === form.type}">${t.apps[k]}</button>`).join('');
+    const rows = draft.apps
+      .map(
+        (a) =>
+          `<div class="app"><b>${esc(a.name)}</b><small>${esc(a.target)}</small><span class="pill ${a.kind}">${t.apps[a.kind]}</span>
+      ${a.builtIn ? '<span></span>' : `<button class="del" data-del="${a.id}" aria-label="${t.apps.remove} ${esc(a.name)}">${t.apps.remove}</button>`}</div>`,
+      )
+      .join('');
+    const seg = (['web', 'program'] as const)
+      .map(
+        (k) =>
+          `<button class="${k === form.type ? 'on' : ''}" data-type="${k}" aria-pressed="${k === form.type}">${t.apps[k]}</button>`,
+      )
+      .join('');
     return `<div class="app head"><b>${t.apps.name}</b><small>${t.apps.target}</small><span>${t.apps.type}</span><span></span></div>
       <div class="list">${rows}</div>
       <div class="line"><input id="appName" placeholder="${t.apps.name}" value="${esc(form.name)}"><div class="seg">${seg}</div>
@@ -71,8 +93,12 @@ const views: Record<Tab, () => string> = {
 };
 
 function render() {
-  $('nav').innerHTML = (Object.keys(t.tabs) as Tab[]).map((k) =>
-    `<button class="${k === tab ? 'on' : ''}" data-tab="${k}"><i></i>${t.tabs[k]}</button>`).join('');
+  $('nav').innerHTML = (Object.keys(t.tabs) as Tab[])
+    .map(
+      (k) =>
+        `<button class="${k === tab ? 'on' : ''}" data-tab="${k}"><i></i>${t.tabs[k]}</button>`,
+    )
+    .join('');
   $('view').innerHTML = `<h1>${t.tabs[tab]}</h1>${views[tab]()}`;
 }
 
@@ -84,7 +110,8 @@ document.addEventListener('input', (e) => {
   const path = el.dataset.bind;
   if (!path) return;
   const [group, key] = path.split('.');
-  const value = el.type === 'checkbox' ? el.checked : el.type === 'range' ? Number(el.value) : el.value;
+  const value =
+    el.type === 'checkbox' ? el.checked : el.type === 'range' ? Number(el.value) : el.value;
   (draft as unknown as Record<string, Record<string, unknown>>)[group][key] = value;
   $('status').textContent = '';
 });
@@ -105,8 +132,10 @@ document.addEventListener('click', async (e) => {
   $('status').textContent = '';
   if (d.tab) tab = d.tab as Tab;
   else if (d.size) draft.character.size = d.size as Size;
-  else if (d.type) { form.type = d.type as Kind; form.error = ''; }
-  else if (d.del) draft.apps = draft.apps.filter((a) => a.id !== d.del);
+  else if (d.type) {
+    form.type = d.type as Kind;
+    form.error = '';
+  } else if (d.del) draft.apps = draft.apps.filter((a) => a.id !== d.del);
   else if (d.act === 'add') {
     const name = form.name.trim();
     const target = form.target.trim();
@@ -133,7 +162,6 @@ document.addEventListener('click', async (e) => {
   render();
 });
 
-draft = load();
 document.title = $('title').textContent = t.title;
 $('save').textContent = t.save;
 render();
