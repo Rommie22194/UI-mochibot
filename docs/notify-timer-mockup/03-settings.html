@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <title>03 Notify & Timer Settings</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="nav-bar">
+      <a href="03-settings.html" class="active">03 ตั้งค่า</a>
+      <a href="04-notify-popup.html">04 Popup แจ้งเตือน</a>
+      <a href="05-timer-popup.html">05 Popup จับเวลา</a>
+    </nav>
+
+    <div class="card">
+      <div class="card-header">03 ตั้งค่าแจ้งเตือน & จับเวลา</div>
+      <div class="card-body">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('notify', this)">🔔 แจ้งเตือน</button>
+          <button class="tab-btn" onclick="switchTab('timer', this)">⏱️ จับเวลา</button>
+        </div>
+
+        <div id="tab-notify">
+          <div class="pill-group" style="margin-bottom: 12px">
+            <button class="pill active" onclick="selectPill(this)">ดื่มน้ำ</button>
+            <button class="pill" onclick="selectPill(this)">พักสายตา</button>
+            <button class="pill" onclick="selectPill(this)">ยืดเหยียด</button>
+          </div>
+
+          <div class="form-row" style="margin-bottom: 10px">
+            <input type="text" id="notifyMsg" value="อย่าลืมดื่มน้ำนะ!" placeholder="ข้อความแจ้งเตือน..." />
+            <input type="time" id="notifyTime" value="14:00" style="width: 120px" />
+          </div>
+
+          <div class="error-banner" id="notifyError" style="margin-bottom: 10px">
+            ⚠️ กรุณากรอกข้อความแจ้งเตือนให้ครบถ้วน
+          </div>
+
+          <div class="days-row" style="margin-bottom: 14px">
+            <div class="days">
+              <button class="day-btn active" onclick="this.classList.toggle('active')">จ</button>
+              <button class="day-btn active" onclick="this.classList.toggle('active')">อ</button>
+              <button class="day-btn active" onclick="this.classList.toggle('active')">พ</button>
+              <button class="day-btn active" onclick="this.classList.toggle('active')">พฤ</button>
+              <button class="day-btn active" onclick="this.classList.toggle('active')">ศ</button>
+              <button class="day-btn" onclick="this.classList.toggle('active')">ส</button>
+              <button class="day-btn" onclick="this.classList.toggle('active')">อา</button>
+            </div>
+            <label class="switch"
+              ><input type="checkbox" checked /><span class="slider"></span
+            ></label>
+          </div>
+
+          <button class="btn-primary" onclick="addNotification()" style="margin-bottom: 14px">
+            บันทึกแจ้งเตือน
+          </button>
+
+          <div class="notify-list" id="notifyList">
+            <div class="notify-item mint">
+              <span><strong>ดื่มน้ำ</strong> · ทุกวัน 10:00 น.</span>
+              <label class="switch"
+                ><input type="checkbox" checked /><span class="slider"></span
+              ></label>
+            </div>
+            <div class="notify-item purple">
+              <span><strong>ยืดเหยียด</strong> · จ-ศ 16:00 น.</span>
+              <label class="switch"
+                ><input type="checkbox" checked /><span class="slider"></span
+              ></label>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-timer" class="hidden">
+          <div class="form-row" style="margin-bottom: 12px">
+            <div style="flex: 1">
+              <label style="font-size: 12px; color: var(--text-muted)">นาที</label>
+              <input type="number" id="timerMin" value="25" min="0" max="120" />
+            </div>
+            <div style="flex: 1">
+              <label style="font-size: 12px; color: var(--text-muted)">วินาที</label>
+              <input type="number" id="timerSec" value="0" min="0" max="59" />
+            </div>
+          </div>
+
+          <div class="pill-group" style="margin-bottom: 16px">
+            <button class="pill" onclick="setPreset(10, 0)">10 นาที</button>
+            <button class="pill active" onclick="setPreset(25, 0)">25 นาที</button>
+            <button class="pill" onclick="setPreset(45, 0)">45 นาที</button>
+          </div>
+
+          <button class="btn-mint" onclick="goToTimer()">เริ่มจับเวลา (ไปหน้า 05)</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function switchTab(tab, btn) {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-notify').classList.toggle('hidden', tab !== 'notify');
+        document.getElementById('tab-timer').classList.toggle('hidden', tab !== 'timer');
+      }
+
+      function selectPill(el) {
+        el.parentElement.querySelectorAll('.pill').forEach((p) => p.classList.remove('active'));
+        el.classList.add('active');
+      }
+
+      function setPreset(m, s) {
+        document.getElementById('timerMin').value = m;
+        document.getElementById('timerSec').value = s;
+      }
+
+      function addNotification() {
+        const msg = document.getElementById('notifyMsg');
+        const time = document.getElementById('notifyTime');
+        const err = document.getElementById('notifyError');
+        if (!msg.value.trim()) {
+          msg.classList.add('error');
+          err.classList.add('show');
+          return;
+        }
+        msg.classList.remove('error');
+        err.classList.remove('show');
+        const item = document.createElement('div');
+        item.className = 'notify-item';
+        item.innerHTML = `<span><strong>${msg.value}</strong> · ${time.value} น.</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label>`;
+        document.getElementById('notifyList').prepend(item);
+      }
+
+      function goToTimer() {
+        const min = parseInt(document.getElementById('timerMin').value) || 0;
+        const sec = parseInt(document.getElementById('timerSec').value) || 0;
+        window.location.href = `05-timer-popup.html?m=${min}&s=${sec}`;
+      }
+    </script>
+  </body>
+</html>

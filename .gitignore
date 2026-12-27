@@ -8,3 +8,6 @@ src-tauri/gen/
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
+
+# Visual Studio
+.vs/
