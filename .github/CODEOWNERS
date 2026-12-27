@@ -1,35 +1,36 @@
-# แทน @owner-N ด้วยชื่อผู้ใช้ GitHub ของแต่ละคนตาม docs/work-plan.md
+# คนที่ 2-5: ลบ # หน้าบรรทัดแล้วแทน @owner-N ด้วยชื่อผู้ใช้ GitHub เมื่อรู้ชื่อแล้ว (ดู docs/work-plan.md)
+# บรรทัดที่ชื่อยังไม่มีบัญชีจริงต้องคอมเมนต์ไว้ ไม่อย่างนั้น GitHub จะแจ้งว่าไฟล์ผิด
 # บรรทัดล่างชนะบรรทัดบน
 
-*                                       @owner-1
+*                                       @Rommie22194
 
-/src/windows/chat/                      @owner-2
-/src/features/chat/                     @owner-2
-/src/features/voice/                    @owner-2
-/src/features/command/                  @owner-2
-/src-tauri/src/commands/                @owner-2
-/src/windows/games/                     @owner-2
-/src/features/games/whack-a-mole/       @owner-2
-/tests/unit/chat/                       @owner-2
-/tests/unit/command/                    @owner-2
-/tests/unit/whack-a-mole/               @owner-2
+# /src/windows/chat/                      @owner-2
+# /src/features/chat/                     @owner-2
+# /src/features/voice/                    @owner-2
+# /src/features/command/                  @owner-2
+# /src-tauri/src/commands/                @owner-2
+# /src/windows/games/                     @owner-2
+# /src/features/games/whack-a-mole/       @owner-2
+# /tests/unit/chat/                       @owner-2
+# /tests/unit/command/                    @owner-2
+# /tests/unit/whack-a-mole/               @owner-2
 
-/src/windows/reminders/                 @owner-3
-/src/features/reminders/                @owner-3
-/src/features/timer/                    @owner-3
-/src-tauri/src/scheduler/               @owner-3
-/src/windows/popup/                     @owner-3
-/tests/unit/reminders/                  @owner-3
-/tests/unit/timer/                      @owner-3
+# /src/windows/reminders/                 @owner-3
+# /src/features/reminders/                @owner-3
+# /src/features/timer/                    @owner-3
+# /src-tauri/src/scheduler/               @owner-3
+# /src/windows/popup/                     @owner-3
+# /tests/unit/reminders/                  @owner-3
+# /tests/unit/timer/                      @owner-3
 
-/src/windows/character/                 @owner-4
-/src-tauri/src/windows/                 @owner-4
-/src-tauri/src/tray/                    @owner-4
-/src/windows/settings/                  @owner-4
+# /src/windows/character/                 @owner-4
+# /src-tauri/src/windows/                 @owner-4
+# /src-tauri/src/tray/                    @owner-4
+# /src/windows/settings/                  @owner-4
 
-/src/features/games/emoji-guess/        @owner-5
-/src/features/games/emoji-mochi-guess/  @owner-5
-/src/features/games/checkers/           @owner-5
-/tests/unit/emoji-guess/                @owner-5
-/tests/unit/emoji-mochi-guess/          @owner-5
-/tests/unit/checkers/                   @owner-5
+# /src/features/games/emoji-guess/        @owner-5
+# /src/features/games/emoji-mochi-guess/  @owner-5
+# /src/features/games/checkers/           @owner-5
+# /tests/unit/emoji-guess/                @owner-5
+# /tests/unit/emoji-mochi-guess/          @owner-5
+# /tests/unit/checkers/                   @owner-5
