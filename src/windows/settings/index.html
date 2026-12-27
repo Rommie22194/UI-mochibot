@@ -1,12 +1,82 @@
 <!doctype html>
 <html lang="th">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ตั้งค่า</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="./main.ts"></script>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings</title>
+<style>
+  /* ชั่วคราว: เปลี่ยนเป็นตัวแปรจาก src/styles/tokens.css */
+  :root { --pink:#ff8fb1; --soft:#ffe3ec; --bg:#fff7fa; --line:#f3e1e9; --mint:#7ed6c1; --lilac:#ede8ff; --red:#e5484d; --text:#2b2540; }
+  * { box-sizing:border-box; margin:0; }
+  html, body { height:100%; }
+  body { display:flex; flex-direction:column; background:#fff; color:var(--text); font:16px 'Noto Sans Thai', 'Leelawadee UI', sans-serif; }
+  header { display:flex; align-items:center; gap:12px; height:38px; flex:none; padding:0 13px; background:var(--soft); }
+  header::before, nav i { content:''; width:14px; height:14px; border-radius:50%; background:var(--pink); }
+  .shell { display:flex; flex:1; min-height:0; }
+  nav { width:210px; flex:none; padding:23px 11px; background:var(--bg); display:flex; flex-direction:column; gap:7px; }
+  button, input, select { font:inherit; color:inherit; }
+  button { min-height:42px; min-width:40px; border:0; border-radius:99px; background:none; cursor:pointer; }
+  button:disabled, input:disabled { opacity:.5; cursor:default; }
+  nav button { display:flex; align-items:center; gap:13px; padding:0 13px; border-radius:10px; text-align:left; }
+  nav button.on { background:var(--soft); }
+  nav button:nth-child(2) i { background:var(--mint); }
+  nav button:nth-child(3) i { background:#b8a4ff; }
+  nav button:nth-child(4) i { background:#ffd97a; }
+  nav button:nth-child(5) i { background:#e8638c; }
+  main { flex:1; display:flex; flex-direction:column; min-width:0; padding:24px 24px 24px 28px; }
+  #view { flex:1; overflow:auto; display:flex; flex-direction:column; gap:13px; align-items:stretch; }
+  #view > button { align-self:flex-start; flex:none; }
+  h1 { font-size:20px; margin-bottom:8px; }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:62px; padding:0 21px; background:var(--bg); border-radius:12px; flex:none; }
+  .switch { appearance:none; width:45px; height:26px; flex:none; border-radius:99px; background:#ded7e0; position:relative; cursor:pointer; }
+  .switch::after { content:''; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition:left .15s; }
+  .switch:checked { background:var(--mint); }
+  .switch:checked::after { left:22px; }
+  .field { display:flex; flex-direction:column; gap:6px; max-width:455px; }
+  .narrow { max-width:333px; } .mid { max-width:455px; }
+  input:not([type=checkbox], [type=range]), select { height:42px; min-width:0; padding:0 12px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+  input[type=range] { appearance:none; height:40px; background:linear-gradient(to right, var(--pink) var(--v), var(--line) var(--v)) center / 100% 7px no-repeat; cursor:pointer; }
+  input[type=range]::-webkit-slider-thumb { appearance:none; width:22px; height:22px; border-radius:50%; background:#fff; border:3px solid var(--pink); }
+  input.bad { border-color:var(--red) !important; }
+  .line { display:flex; align-items:flex-end; gap:14px; flex-wrap:wrap; }
+  .wide { flex:1; max-width:333px; }
+  .outline { border:1px solid var(--pink); padding:0 22px; }
+  .danger { background:var(--red); color:#fff; padding:0 22px; }
+  .pill { padding:3px 14px; border-radius:99px; background:#e2f7f0; text-align:center; align-self:center; }
+  .pill.web { background:var(--lilac); }
+  .error { color:var(--red); align-self:center; }
+  .note { padding:16px; border-radius:12px; background:var(--lilac); }
+  .note.warn { background:#fff3d6; border:1px solid #ffd97a; }
+  .cols { display:flex; gap:36px; }
+  .cols > div { display:flex; flex-direction:column; gap:13px; }
+  .cols > div:last-child { flex:1; }
+  .size { width:121px; height:132px; border:1px solid var(--line); border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:8px; }
+  .size.on { background:var(--soft); border-color:var(--pink); }
+  .screen { display:grid; grid-template-columns:repeat(3, 40px); justify-content:space-between; row-gap:18px; width:192px; padding:8px 11px; border-radius:10px; background:#ede6f2; }
+  .dot { height:40px; min-height:40px; }
+  .dot::after { content:''; display:block; width:22px; height:22px; margin:auto; border-radius:50%; background:#fff; }
+  .dot.on::after { background:var(--pink); }
+  .list { display:flex; flex-direction:column; gap:7px; max-height:205px; overflow:auto; flex:none; }
+  .app { display:grid; grid-template-columns:140px 1fr 66px 87px; gap:12px; align-items:center; min-height:48px; flex:none; padding:0 18px; border:1px solid var(--line); border-radius:10px; }
+  .app small { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:14px; }
+  .app.head { border:0; background:var(--bg); min-height:35px; }
+  .del { background:#ffe8ea; border-radius:10px; }
+  .seg { display:flex; padding:1px 3px; border-radius:99px; background:#f4edf3; }
+  .seg button { min-height:40px; padding:0 24px; }
+  .seg button.on { background:#fff; border:1px solid var(--pink); }
+  footer { display:flex; justify-content:flex-end; align-items:center; gap:16px; padding-top:12px; }
+  #save { width:175px; background:var(--pink); font-weight:600; }
+</style>
+</head>
+<body>
+  <header data-tauri-drag-region><span id="title"></span></header>
+  <div class="shell">
+    <nav id="nav"></nav>
+    <main>
+      <section id="view"></section>
+      <footer><span id="status" role="status"></span><button id="save"></button></footer>
+    </main>
+  </div>
+  <script type="module" src="./main.ts"></script>
+</body>
 </html>

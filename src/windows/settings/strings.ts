@@ -1,0 +1,15 @@
+export const t = {
+  title: 'ตั้งค่า',
+  save: 'บันทึก', saved: 'บันทึกแล้ว', saveFail: 'บันทึกไม่สำเร็จ ลองอีกครั้ง',
+  tabs: { sound: 'เสียง', character: 'ตัวละคร', ai: 'AI & API Key', quota: 'ประหยัดโควตา', apps: 'แอปที่สั่งเปิดได้' },
+  sound: { effects: 'เสียงเอฟเฟกต์', alerts: 'เสียงแจ้งเตือน', volume: 'ระดับเสียง', tone: 'เสียงที่ใช้แจ้งเตือน', play: 'ลองฟัง', pending: 'รอข้อความจาก board' },
+  tones: { bell: 'กระดิ่ง', pop: 'ป๊อป', chime: 'ระฆังลม' },
+  character: { size: 'ขนาด', position: 'ตำแหน่งบนจอ', walk: 'เดินเล่น', onTop: 'อยู่บนสุดเสมอ', hideFullscreen: 'ซ่อนเมื่อเปิดเต็มจอ' },
+  sizes: { small: 'เล็ก', medium: 'กลาง', large: 'ใหญ่' },
+  positions: ['ซ้ายบน', 'กลางบน', 'ขวาบน', 'ซ้ายล่าง', 'กลางล่าง', 'ขวาล่าง'],
+  ai: { provider: 'ผู้ให้บริการ AI', key: 'API Key', keySet: 'ตั้งค่า API Key แล้ว', test: 'ทดสอบการเชื่อมต่อ', remove: 'ลบ API Key', note: 'รุ่นทดลองนี้ไม่บันทึกตัว API Key' },
+  keyStatus: { testing: 'กำลังทดสอบ…', ok: 'เชื่อมต่อสำเร็จ', empty: 'กรุณากรอก API Key', invalid: 'API Key ไม่ถูกต้อง', offline: 'ไม่มีอินเทอร์เน็ต', removed: 'ลบ API Key แล้ว' },
+  quota: { enabled: 'โหมดประหยัดโควตา', sub: 'เมื่อเปิดโหมดนี้', shortReply: 'ให้ Mochi ตอบสั้นลง', shortHistory: 'ส่งประวัติแชตน้อยลง', pauseGames: 'พักเกมที่ใช้ AI', warn: 'AI แบบฟรีมีโควตาจำกัด โควตาต่อวัน (ครั้ง):' },
+  apps: { name: 'ชื่อ', target: 'ที่อยู่', type: 'ประเภท', web: 'เว็บ', program: 'โปรแกรม', add: 'เพิ่ม', remove: 'ลบ', appTarget: 'ที่อยู่ไฟล์โปรแกรม' },
+  appError: { name: 'กรุณากรอกชื่อ', duplicate: 'มีชื่อนี้แล้ว', https: 'URL ต้องขึ้นต้นด้วย https://', target: 'กรุณากรอกที่อยู่โปรแกรม' },
+};
