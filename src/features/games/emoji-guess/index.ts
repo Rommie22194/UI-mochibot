@@ -72,7 +72,10 @@ export const mount: MountGame = (root, exit) => {
 
     const header = h(
       'div',
-      { style: 'display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;' },
+      {
+        style:
+          'display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;',
+      },
       h('h2', { style: 'margin:0;' }, STRINGS.title),
       Button(STRINGS.backToGames, exit, { kind: 'ghost' }),
     );
@@ -83,7 +86,8 @@ export const mount: MountGame = (root, exit) => {
             'div',
             {
               role: 'alert',
-              style: 'padding:10px 12px;border-radius:8px;background:#fef2f2;color:#b91c1c;margin-bottom:12px;',
+              style:
+                'padding:10px 12px;border-radius:8px;background:#fef2f2;color:#b91c1c;margin-bottom:12px;',
             },
             STRINGS.errors[errorState],
           )
@@ -114,19 +118,26 @@ export const mount: MountGame = (root, exit) => {
         oninput: (e: Event) => {
           inputValue = (e.target as HTMLInputElement).value;
         },
-                onkeydown: (e: Event) => {
+        onkeydown: (e: Event) => {
           const ke = e as KeyboardEvent;
           if (ke.key === 'Enter') handleSubmit();
         },
-
       });
 
       body = h(
         'div',
         { style: 'display:flex;flex-direction:column;gap:10px;' },
-        h('div', { style: 'font-size:2.2rem;letter-spacing:8px;text-align:center;' }, puzzle.emojis.join(' ')),
+        h(
+          'div',
+          { style: 'font-size:2.2rem;letter-spacing:8px;text-align:center;' },
+          puzzle.emojis.join(' '),
+        ),
         h('div', { style: 'text-align:center;color:#475569;' }, STRINGS.hintLabel(puzzle.hint)),
-        h('div', { style: 'text-align:center;font-weight:600;' }, STRINGS.attemptsLeft(attemptsLeft, MAX_ATTEMPTS)),
+        h(
+          'div',
+          { style: 'text-align:center;font-weight:600;' },
+          STRINGS.attemptsLeft(attemptsLeft, MAX_ATTEMPTS),
+        ),
         feedback ? h('div', { style: 'color:#c2410c;text-align:center;' }, feedback) : '',
         h(
           'div',
@@ -140,7 +151,11 @@ export const mount: MountGame = (root, exit) => {
     const demoPanel = h(
       'details',
       { style: 'margin-top:16px;padding-top:12px;border-top:1px dashed #cbd5e1;' },
-      h('summary', { style: 'cursor:pointer;min-height:40px;display:flex;align-items:center;' }, STRINGS.demoPanelTitle),
+      h(
+        'summary',
+        { style: 'cursor:pointer;min-height:40px;display:flex;align-items:center;' },
+        STRINGS.demoPanelTitle,
+      ),
       h(
         'div',
         { style: 'display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;' },
@@ -152,7 +167,14 @@ export const mount: MountGame = (root, exit) => {
     );
 
     root.replaceChildren(
-      h('div', { style: 'padding:16px;max-width:480px;margin:0 auto;' }, header, errorBanner, body, demoPanel),
+      h(
+        'div',
+        { style: 'padding:16px;max-width:480px;margin:0 auto;' },
+        header,
+        errorBanner,
+        body,
+        demoPanel,
+      ),
     );
   };
 

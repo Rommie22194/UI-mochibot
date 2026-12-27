@@ -67,8 +67,16 @@ export const mount: MountGame = (root, exit) => {
   const render = () => {
     const header = h(
       'div',
-      { style: 'display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;' },
-      h('div', {}, h('h2', { style: 'margin:0;' }, STRINGS.title), h('small', {}, STRINGS.scoreLabel(score, rounds))),
+      {
+        style:
+          'display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;',
+      },
+      h(
+        'div',
+        {},
+        h('h2', { style: 'margin:0;' }, STRINGS.title),
+        h('small', {}, STRINGS.scoreLabel(score, rounds)),
+      ),
       Button(STRINGS.backToGames, exit, { kind: 'ghost' }),
     );
 
@@ -91,7 +99,10 @@ export const mount: MountGame = (root, exit) => {
 
     const selectedBar = h(
       'div',
-      { style: 'padding:10px;border-radius:8px;background:#f8fafc;font-size:1.5rem;min-height:48px;display:flex;align-items:center;gap:8px;' },
+      {
+        style:
+          'padding:10px;border-radius:8px;background:#f8fafc;font-size:1.5rem;min-height:48px;display:flex;align-items:center;gap:8px;',
+      },
       selected.length > 0 ? selected.join(' ') : '—',
     );
 
@@ -105,8 +116,15 @@ export const mount: MountGame = (root, exit) => {
     const guessBox = currentGuess
       ? h(
           'div',
-          { style: 'margin-top:12px;padding:12px;border-radius:10px;border:1px solid #e2e8f0;display:flex;flex-direction:column;gap:8px;' },
-          h('div', {}, `${STRINGS.moodLabels[currentGuess.mood]} · ${STRINGS.mochiGuessLabel(currentGuess.guess)}`),
+          {
+            style:
+              'margin-top:12px;padding:12px;border-radius:10px;border:1px solid #e2e8f0;display:flex;flex-direction:column;gap:8px;',
+          },
+          h(
+            'div',
+            {},
+            `${STRINGS.moodLabels[currentGuess.mood]} · ${STRINGS.mochiGuessLabel(currentGuess.guess)}`,
+          ),
           waitingConfirm
             ? h(
                 'div',
