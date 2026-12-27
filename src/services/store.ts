@@ -31,7 +31,15 @@ export const DEFAULTS: StoreShape = {
     },
   ],
   reminders: [],
-  timer: { focusMinutes: 25, breakMinutes: 5, rounds: 4 },
+  timer: {
+    focusMinutes: 25,
+    breakMinutes: 5,
+    rounds: 4,
+    label: 'อ่านหนังสือ',
+    autoBreak: true,
+    sound: true,
+    showPopup: true,
+  },
 };
 
 const PREFIX = 'mochibot:';

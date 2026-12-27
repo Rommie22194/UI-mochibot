@@ -16,15 +16,30 @@ export const MOODS = [
 ] as const;
 export type Mood = (typeof MOODS)[number];
 
-export type ReminderPreset =
-  'drink-water' | 'stretch' | 'rest-eyes' | 'meal' | 'medicine' | 'custom';
+export const REMINDER_PRESETS = [
+  'rest-eyes',
+  'homework',
+  'break',
+  'off-work',
+  'drink-water',
+  'medicine',
+] as const;
+export type ReminderPreset = (typeof REMINDER_PRESETS)[number] | 'custom';
+
+/** 0 = Sunday … 6 = Saturday, same as `Date.getDay()`. */
+export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
 export interface Reminder {
   id: string;
   title: string;
   preset: ReminderPreset;
-  at: string;
-  repeat: 'once' | 'daily';
+  /** Local time `HH:MM`. */
+  time: string;
+  /** Days it repeats on. Empty means it fires once, on `date`. */
+  days: Weekday[];
+  /** Local date `YYYY-MM-DD` for a one-off reminder, otherwise null. */
+  date: string | null;
+  sound: boolean;
   enabled: boolean;
 }
 
@@ -32,6 +47,10 @@ export interface TimerConfig {
   focusMinutes: number;
   breakMinutes: number;
   rounds: number;
+  label: string;
+  autoBreak: boolean;
+  sound: boolean;
+  showPopup: boolean;
 }
 
 export type TimerPhase = 'focus' | 'break';
