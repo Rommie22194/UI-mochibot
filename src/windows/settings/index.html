@@ -38,10 +38,24 @@
         display: flex;
         align-items: center;
         gap: 12px;
-        height: 38px;
+        height: 48px;
         flex: none;
-        padding: 0 13px;
+        padding: 0 8px 0 13px;
         background: var(--soft);
+        user-select: none;
+      }
+      header .win {
+        min-height: 34px;
+        width: 44px;
+        border: 1.5px solid #f6c5d5;
+        background: var(--bg);
+        color: #6b6480;
+      }
+      header .win:hover {
+        background: #fff;
+      }
+      header .win:first-of-type {
+        margin-left: auto;
       }
       header::before,
       nav i {
@@ -365,7 +379,11 @@
     </style>
   </head>
   <body>
-    <header data-tauri-drag-region><span id="title"></span></header>
+    <header data-tauri-drag-region>
+      <span id="title" data-tauri-drag-region></span>
+      <button id="min" class="win" type="button" aria-label="ย่อหน้าต่าง">—</button>
+      <button id="close" class="win" type="button" aria-label="ปิด">✕</button>
+    </header>
     <div class="shell">
       <nav id="nav"></nav>
       <main>

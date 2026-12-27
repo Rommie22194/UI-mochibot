@@ -1,6 +1,7 @@
 import { t } from './strings';
 import { load, save, clearApiKey, checkApp, testKey, type Draft } from './data';
 import type { AppEntry, Settings } from '../../services/contracts';
+import { closeWindow, minimizeWindow } from '../../services/windows';
 
 type Size = Settings['character']['size'];
 type Kind = AppEntry['kind'];
@@ -164,4 +165,6 @@ document.addEventListener('click', async (e) => {
 
 document.title = $('title').textContent = t.title;
 $('save').textContent = t.save;
+$('min').onclick = () => void minimizeWindow('settings');
+$('close').onclick = () => void closeWindow('settings');
 render();
