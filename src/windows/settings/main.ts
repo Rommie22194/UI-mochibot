@@ -1,3 +1,5 @@
+import '../../styles/base.css';
+import { EMOTES } from '../../character';
 import { t } from './strings';
 import { load, save, clearApiKey, checkApp, testKey, type Draft } from './data';
 import type { AppEntry, Settings } from '../../services/contracts';
@@ -25,13 +27,13 @@ const options = (list: [string, string][], selected: string) =>
     .join('');
 
 const mochi = (w: number) =>
-  `<svg width="${w}" viewBox="0 0 100 90" aria-hidden="true"><path d="M50 18q-3-14 10-12" fill="none" stroke="#7ed6c1" stroke-width="4"/><path d="M50 18c26 0 36 26 36 48 0 14-14 18-36 18s-36-4-36-18c0-22 10-48 36-48z" fill="#fff0f5" stroke="#f6c6d6" stroke-width="2"/><g fill="#2b2540"><circle cx="38" cy="54" r="4"/><circle cx="62" cy="54" r="4"/></g><path d="M45 61q5 5 10 0" fill="none" stroke="#2b2540" stroke-width="2.5"/></svg>`;
+  `<img src="${EMOTES.idle}" width="${w}" height="${w}" alt="" draggable="false" />`;
 
 const views: Record<Tab, () => string> = {
   sound: () => {
     const s = draft.sound;
     return `${toggle('sound.enabled', t.sound.effects, s.enabled)}${toggle('', t.sound.alerts, false, true)}
-      <label class="field">${t.sound.volume}<input type="range" min="0" max="100" value="${s.volume}" data-bind="sound.volume"></label>
+      <label class="field">${t.sound.volume}<input type="range" min="0" max="100" value="${s.volume}" style="--v:${s.volume}%" data-bind="sound.volume"></label>
       <div class="line"><label class="field wide">${t.sound.tone}<select data-bind="sound.tone">${options(Object.entries(t.tones), s.tone)}</select></label>
       <button class="outline" data-act="play">${t.sound.play}</button></div>
       <div class="line"><input class="wide" disabled placeholder="${t.sound.pending}"><input disabled placeholder="${t.sound.pending}"></div>`;
@@ -108,6 +110,7 @@ document.addEventListener('input', (e) => {
   if (el.id === 'apiKey') apiKey = el.value;
   if (el.id === 'appName') form.name = el.value;
   if (el.id === 'appTarget') form.target = el.value;
+  if (el.type === 'range') el.style.setProperty('--v', `${el.value}%`);
   const path = el.dataset.bind;
   if (!path) return;
   const [group, key] = path.split('.');

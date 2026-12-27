@@ -1,29 +1,32 @@
 :root {
-  --c-bg: #fff7fb;
+  /* ink = สีผมของตัวละคร ใช้เป็นทั้งตัวหนังสือ เส้นขอบ และเงาสติกเกอร์ */
+  --c-ink: #26305c;
+  --c-text: var(--c-ink);
+  --c-sub: #5f6590;
+  --c-bg: #fff3f7;
   --c-surface: #ffffff;
-  --c-line: #f0dde8;
-  --c-text: #3d3550;
-  --c-sub: #7c7391;
-  --c-pink: #ff8fb1;
-  --c-pink-l: #ffe3ec;
-  --c-pink-d: #e8638c;
-  --c-mint: #7fd6c0;
-  --c-mint-l: #ddf6ef;
-  --c-lav: #b9a4ff;
+  --c-line: #f0d8e4;
+  --c-pink: #ff8db3;
+  --c-pink-l: #ffd9e7;
+  --c-pink-d: #c94675;
+  --c-mint: #8be0c8;
+  --c-mint-l: #dcf6ee;
+  --c-lav: #c7b5ff;
   --c-lav-l: #eee8ff;
-  --c-yel: #ffd978;
+  --c-yel: #ffe08a;
   --c-yel-l: #fff4d6;
-  --c-err: #e5484d;
-  --c-err-l: #ffe8ea;
-  --c-ok: #2fa37f;
-  --c-ok-l: #e2f7ef;
-  --c-dark: #2b2440;
+  --c-blue: #3a8dff;
+  --c-err: #d9415a;
+  --c-err-l: #ffe3e8;
+  --c-ok: #1f8a6a;
+  --c-ok-l: #dcf6ee;
+  --c-dark: var(--c-ink);
   --c-mochi: #fff1f5;
   --c-mochi-s: #f6c9d8;
-  --c-disabled: #eee9ee;
-  --c-disabled-text: #b4acb8;
+  --c-disabled: #f1edf2;
+  --c-disabled-text: #a9a6bd;
 
-  --font: 'Leelawadee UI', 'Noto Sans Thai', 'Prompt', Tahoma, sans-serif;
+  --font: 'Mali', 'Leelawadee UI', 'Noto Sans Thai', Tahoma, sans-serif;
   --font-emoji: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
   --fs-xs: 13px;
   --fs-sm: 15px;
@@ -40,10 +43,17 @@
   --sp-6: 32px;
   --sp-7: 48px;
 
-  --r-sm: 10px;
+  --r-sm: 12px;
   --r-md: 18px;
   --r-pill: 999px;
 
+  --bw: 2.5px;
+  --bw-sm: 2px;
+  --lift-sm: 2px 2px 0 var(--c-ink);
+  --lift: 3px 3px 0 var(--c-ink);
+  --lift-lg: 5px 5px 0 var(--c-ink);
+  --shadow: 6px 6px 0 var(--c-ink);
+  --ease-pop: cubic-bezier(0.3, 1.5, 0.5, 1);
+
   --tap: 40px;
-  --shadow: 2px 8px 24px rgb(176 122 154 / 18%);
 }

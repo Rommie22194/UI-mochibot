@@ -65,7 +65,9 @@
 }
 
 .banner--error {
-  border: 1.5px solid var(--c-err);
+  border: var(--bw) solid var(--c-err);
+  box-shadow: 3px 3px 0 var(--c-err);
+  animation: shake 0.3s;
   background: var(--c-err-l);
   color: var(--c-err);
 }
@@ -78,25 +80,32 @@
 .day {
   width: var(--tap);
   height: var(--tap);
-  border: 1.5px solid var(--c-line);
+  border: var(--bw-sm) solid var(--c-ink);
   border-radius: 50%;
   background: var(--c-surface);
-  color: var(--c-sub);
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+  transition:
+    background-color 0.12s,
+    translate 0.15s var(--ease-pop),
+    box-shadow 0.12s;
+}
+
+.day:hover {
+  background: var(--c-pink-l);
 }
 
 .day[aria-pressed='true'] {
-  border-color: var(--c-pink);
   background: var(--c-pink);
-  color: #fff;
+  translate: -2px -2px;
+  box-shadow: var(--lift-sm);
 }
 
 .reminders hr {
   width: 100%;
   border: 0;
-  border-top: 1px solid var(--c-line);
+  border-top: var(--bw-sm) dashed var(--c-line);
 }
 
 .reminder-list {
@@ -109,9 +118,23 @@
   align-items: center;
   gap: var(--sp-3);
   padding: var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-4);
-  border-left: 6px solid var(--accent);
+  border: var(--bw-sm) solid var(--c-ink);
+  border-left: 10px solid var(--accent);
   border-radius: var(--r-sm);
-  background: var(--c-bg);
+  background: var(--c-surface);
+  transition:
+    translate 0.12s,
+    box-shadow 0.12s,
+    opacity 0.2s;
+}
+
+.reminder-row:hover {
+  translate: -2px -2px;
+  box-shadow: var(--lift);
+}
+
+.reminder-row:has(.toggle[aria-checked='false']) {
+  opacity: 0.6;
 }
 
 .reminder-row__text {
@@ -134,8 +157,9 @@
   gap: var(--sp-3);
   min-height: 52px;
   padding: 0 var(--sp-4);
+  border: var(--bw-sm) solid var(--c-ink);
   border-radius: var(--r-sm);
-  background: var(--c-bg);
+  background: var(--c-surface);
   font-weight: 600;
 }
 
@@ -149,9 +173,10 @@
   align-items: center;
   gap: var(--sp-3);
   padding: var(--sp-3) var(--sp-4);
-  border: 1.5px solid var(--c-mint);
+  border: var(--bw) solid var(--c-ink);
   border-radius: var(--r-sm);
   background: var(--c-mint-l);
+  box-shadow: var(--lift);
 }
 
 .running__text {
@@ -161,4 +186,5 @@
 
 .running__clock {
   font-size: var(--fs-xl);
+  font-variant-numeric: tabular-nums;
 }

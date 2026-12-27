@@ -180,7 +180,10 @@ function DoneCard(d: { rounds: number; label: string }): HTMLElement {
   });
 }
 
+let shownKey = '';
+
 function render() {
+  const key = queue[0] ? `r:${queue[0].reminder.id}` : done ? 'done' : timer ? 'timer' : '';
   const card = queue[0]
     ? ReminderCard(queue[0])
     : done
@@ -190,6 +193,9 @@ function render() {
         : null;
   // In a browser tab the page stays visible, so show what it is waiting for.
   const idle = inTauri ? null : h('div', { class: 'idle' }, Mochi('sleep', 96), 'รอแจ้งเตือนอยู่…');
+  // The enter animation plays once per card, not on every timer tick.
+  if (card && key === shownKey) card.classList.add('steady');
+  shownKey = card ? key : '';
   root.replaceChildren(...[card ?? idle].filter((n) => n !== null));
   void setVisible(card !== null);
 }

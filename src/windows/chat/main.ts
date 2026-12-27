@@ -1,4 +1,6 @@
+import { Mochi } from '../../character';
 import { WindowFrame } from '../../components';
+import type { Mood } from '../../services';
 import { boot } from '../../services';
 
 type UIState = 'text-ready' | 'voice-listening' | 'voice-idle' | 'error-nomic' | 'error-offline';
@@ -20,10 +22,7 @@ content.innerHTML = `
   <!-- Header: Mochi + Status Dot + Right Pill -->
   <header class="chat-header">
     <div class="mascot-group">
-      <div id="mascot-avatar" class="mascot-avatar">
-        <span class="sprout"></span>
-        <span id="mascot-face" class="mascot-face">^ ^</span>
-      </div>
+      <div id="mascot-avatar" class="mascot-avatar"></div>
       <span id="status-dot" class="status-dot online"></span>
     </div>
     <div id="header-badge" class="header-badge">พร้อมคุย</div>
@@ -83,7 +82,8 @@ content.innerHTML = `
 root.append(WindowFrame('chat', 'คุยกับ Mochi', content));
 
 // อ้างอิง Element ภายใน content
-const mascotFace = content.querySelector('#mascot-face')!;
+const mascotAvatar = content.querySelector('#mascot-avatar')!;
+const setMascot = (mood: Mood) => mascotAvatar.replaceChildren(Mochi(mood, 52));
 const statusDot = content.querySelector('#status-dot')!;
 const headerBadge = content.querySelector('#header-badge')!;
 const chatMessages = content.querySelector('#chat-messages')!;
@@ -114,7 +114,7 @@ function renderState(state: UIState) {
   stateBtns.forEach((b) => b.classList.toggle('active', b.dataset.setState === state));
 
   if (state === 'text-ready') {
-    mascotFace.textContent = '^ ^';
+    setMascot('happy');
     statusDot.className = 'status-dot online';
     headerBadge.textContent = 'พร้อมคุย';
     toggleText.classList.add('active');
@@ -126,7 +126,7 @@ function renderState(state: UIState) {
       <div class="msg-row mochi"><div class="bubble">ได้เลย กำลังเปิด YouTube ให้นะ~</div></div>
     `;
   } else if (state === 'voice-listening') {
-    mascotFace.textContent = '・o・';
+    setMascot('listen');
     statusDot.className = 'status-dot listening';
     headerBadge.textContent = 'กำลังฟัง';
     toggleText.classList.remove('active');
@@ -136,7 +136,7 @@ function renderState(state: UIState) {
       <div class="msg-row mochi"><div class="bubble">พูดมาได้เลย โมจิกำลังฟังอยู่นะ</div></div>
     `;
   } else if (state === 'voice-idle') {
-    mascotFace.textContent = '^ ^';
+    setMascot('happy');
     statusDot.className = 'status-dot online';
     headerBadge.textContent = 'พร้อมคุย';
     toggleText.classList.remove('active');
@@ -151,7 +151,7 @@ function renderState(state: UIState) {
       <div class="msg-row mochi"><div class="bubble">กำลังเปิด YouTube ให้เลย!</div></div>
     `;
   } else if (state === 'error-nomic') {
-    mascotFace.textContent = 'o o';
+    setMascot('surprised');
     statusDot.className = 'status-dot online';
     headerBadge.textContent = 'ไม่พบไมค์';
     toggleText.classList.remove('active');
@@ -171,7 +171,7 @@ function renderState(state: UIState) {
       renderState('text-ready');
     });
   } else if (state === 'error-offline') {
-    mascotFace.textContent = 'ò ó';
+    setMascot('sad');
     statusDot.className = 'status-dot offline';
     headerBadge.textContent = 'ออฟไลน์';
     toggleText.classList.add('active');

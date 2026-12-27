@@ -73,7 +73,6 @@ export const mount: MountGame = (root, exit) => {
       h(
         'div',
         {},
-        h('p', { class: 'wam-eyebrow' }, 'MOCHIBOT MINI GAME · 08A'),
         h('h2', { class: 'wam-title' }, 'ตีตุ่นกันเถอะ!'),
         h('p', { class: 'wam-subtitle' }, 'แตะ Mochi ให้ไว เก็บคะแนนให้ได้มากที่สุด'),
       ),
@@ -87,7 +86,6 @@ export const mount: MountGame = (root, exit) => {
           'section',
           { class: 'wam-screen wam-result', 'aria-live': 'polite' },
           h('div', { class: 'wam-result-mochi', 'aria-hidden': 'true' }, Mochi('happy', 112)),
-          h('p', { class: 'wam-eyebrow' }, 'TIME IS UP!'),
           h('h2', { class: 'wam-title' }, 'หมดเวลาแล้ว!'),
           h('p', { class: 'wam-result-caption' }, 'วันนี้ Mochi สนุกมากเลย'),
           h(

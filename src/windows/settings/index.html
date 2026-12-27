@@ -5,16 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Settings</title>
     <style>
-      /* ชั่วคราว: เปลี่ยนเป็นตัวแปรจาก src/styles/tokens.css */
       :root {
-        --pink: #ff8fb1;
-        --soft: #ffe3ec;
-        --bg: #fff7fa;
-        --line: #f3e1e9;
-        --mint: #7ed6c1;
-        --lilac: #ede8ff;
-        --red: #e5484d;
-        --text: #2b2540;
+        --pink: var(--c-pink);
+        --soft: var(--c-pink-l);
+        --bg: var(--c-bg);
+        --line: var(--c-ink);
+        --mint: var(--c-mint);
+        --lilac: var(--c-lav-l);
+        --red: var(--c-err);
+        --text: var(--c-ink);
       }
       * {
         box-sizing: border-box;
@@ -27,12 +26,9 @@
       body {
         display: flex;
         flex-direction: column;
-        background: #fff;
+        background: var(--c-surface);
         color: var(--text);
-        font:
-          16px 'Noto Sans Thai',
-          'Leelawadee UI',
-          sans-serif;
+        font: 500 16px var(--font);
       }
       header {
         display: flex;
@@ -41,18 +37,28 @@
         height: 48px;
         flex: none;
         padding: 0 8px 0 13px;
-        background: var(--soft);
+        border-bottom: var(--bw) solid var(--c-ink);
+        background: var(--c-surface);
+        font-weight: 700;
         user-select: none;
       }
       header .win {
         min-height: 34px;
         width: 44px;
-        border: 1.5px solid #f6c5d5;
-        background: var(--bg);
-        color: #6b6480;
+        border: var(--bw-sm) solid var(--c-ink);
+        background: transparent;
+        transition:
+          background-color 0.1s,
+          box-shadow 0.1s,
+          translate 0.1s;
       }
       header .win:hover {
-        background: #fff;
+        background: var(--c-surface);
+        box-shadow: var(--lift-sm);
+      }
+      header .win:active {
+        translate: 2px 2px;
+        box-shadow: none;
       }
       header .win:first-of-type {
         margin-left: auto;
@@ -62,6 +68,8 @@
         content: '';
         width: 14px;
         height: 14px;
+        flex: none;
+        border: var(--bw-sm) solid var(--c-ink);
         border-radius: 50%;
         background: var(--pink);
       }
@@ -74,6 +82,7 @@
         width: 210px;
         flex: none;
         padding: 23px 11px;
+        border-right: var(--bw-sm) dashed var(--c-line);
         background: var(--bg);
         display: flex;
         flex-direction: column;
@@ -103,11 +112,23 @@
         align-items: center;
         gap: 13px;
         padding: 0 13px;
-        border-radius: 10px;
+        border: var(--bw-sm) solid transparent;
+        border-radius: 12px;
+        font-weight: 600;
         text-align: left;
+        transition:
+          background-color 0.1s,
+          translate 0.12s var(--ease-pop),
+          box-shadow 0.12s;
+      }
+      nav button:hover {
+        background: var(--c-surface);
       }
       nav button.on {
+        border-color: var(--c-ink);
         background: var(--soft);
+        translate: -2px -2px;
+        box-shadow: var(--lift-sm);
       }
       nav button:nth-child(2) i {
         background: var(--mint);
@@ -151,36 +172,45 @@
         gap: 12px;
         min-height: 62px;
         padding: 0 21px;
-        background: var(--bg);
-        border-radius: 12px;
+        border: var(--bw-sm) solid var(--c-ink);
+        background: var(--c-surface);
+        border-radius: 14px;
         flex: none;
       }
       .switch {
         appearance: none;
-        width: 45px;
-        height: 26px;
+        width: 58px;
+        height: 32px;
         flex: none;
+        border: var(--bw) solid var(--c-ink);
         border-radius: 99px;
-        background: #ded7e0;
+        background: var(--c-surface);
         position: relative;
         cursor: pointer;
+        transition: background-color 0.15s;
       }
       .switch::after {
         content: '';
         position: absolute;
         top: 3px;
         left: 3px;
-        width: 20px;
-        height: 20px;
+        width: 21px;
+        height: 21px;
+        border: var(--bw) solid var(--c-ink);
         border-radius: 50%;
-        background: #fff;
-        transition: left 0.15s;
+        background: var(--c-pink-l);
+        transition:
+          left 0.22s var(--ease-pop),
+          rotate 0.3s,
+          background-color 0.15s;
       }
       .switch:checked {
         background: var(--mint);
       }
       .switch:checked::after {
-        left: 22px;
+        left: 28px;
+        rotate: 180deg;
+        background: var(--c-surface);
       }
       .field {
         display: flex;
@@ -199,27 +229,46 @@
         height: 42px;
         min-width: 0;
         padding: 0 12px;
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        background: #fff;
+        border: var(--bw) solid var(--c-ink);
+        border-radius: 12px;
+        background: var(--c-surface);
+        outline: none;
+        transition: box-shadow 0.12s;
+      }
+      input:not([type='checkbox'], [type='range']):focus,
+      select:focus {
+        box-shadow: 3px 3px 0 var(--pink);
       }
       input[type='range'] {
         appearance: none;
         height: 40px;
-        background: linear-gradient(to right, var(--pink) var(--v), var(--line) var(--v)) center /
-          100% 7px no-repeat;
+        background: none;
         cursor: pointer;
+      }
+      input[type='range']::-webkit-slider-runnable-track {
+        height: 14px;
+        border: var(--bw-sm) solid var(--c-ink);
+        border-radius: 99px;
+        background: linear-gradient(to right, var(--pink) var(--v), var(--c-surface) var(--v));
       }
       input[type='range']::-webkit-slider-thumb {
         appearance: none;
-        width: 22px;
-        height: 22px;
+        width: 24px;
+        height: 24px;
+        margin-top: -7px;
         border-radius: 50%;
-        background: #fff;
-        border: 3px solid var(--pink);
+        background: var(--c-yel);
+        border: var(--bw) solid var(--c-ink);
+        box-shadow: var(--lift-sm);
+        transition: scale 0.15s var(--ease-pop);
+      }
+      input[type='range']:active::-webkit-slider-thumb {
+        scale: 1.2;
       }
       input.bad {
         border-color: var(--red) !important;
+        box-shadow: 3px 3px 0 var(--red);
+        animation: shake 0.3s;
       }
       .line {
         display: flex;
@@ -231,19 +280,43 @@
         flex: 1;
         max-width: 333px;
       }
-      .outline {
-        border: 1px solid var(--pink);
+      .outline,
+      .danger,
+      #save {
         padding: 0 22px;
+        border: var(--bw) solid var(--c-ink);
+        background: var(--c-surface);
+        font-weight: 700;
+        box-shadow: var(--lift);
+        transition:
+          translate 0.1s,
+          rotate 0.15s,
+          box-shadow 0.1s;
+      }
+      .outline:hover:not(:disabled),
+      .danger:hover:not(:disabled),
+      #save:hover:not(:disabled) {
+        translate: -1px -1px;
+        rotate: -1.5deg;
+        box-shadow: var(--lift-lg);
+      }
+      .outline:active:not(:disabled),
+      .danger:active:not(:disabled),
+      #save:active:not(:disabled) {
+        translate: 3px 3px;
+        rotate: 0deg;
+        box-shadow: none;
       }
       .danger {
         background: var(--red);
         color: #fff;
-        padding: 0 22px;
       }
       .pill {
         padding: 3px 14px;
+        border: var(--bw-sm) solid var(--c-ink);
         border-radius: 99px;
-        background: #e2f7f0;
+        background: var(--c-mint-l);
+        font-size: 14px;
         text-align: center;
         align-self: center;
       }
@@ -259,9 +332,11 @@
         border-radius: 12px;
         background: var(--lilac);
       }
+      .note {
+        border: var(--bw-sm) solid var(--c-ink);
+      }
       .note.warn {
-        background: #fff3d6;
-        border: 1px solid #ffd97a;
+        background: var(--c-yel-l);
       }
       .cols {
         display: flex;
@@ -278,7 +353,7 @@
       .size {
         width: 121px;
         height: 132px;
-        border: 1px solid var(--line);
+        border: var(--bw-sm) solid var(--c-ink);
         border-radius: 14px;
         display: flex;
         flex-direction: column;
@@ -288,7 +363,8 @@
       }
       .size.on {
         background: var(--soft);
-        border-color: var(--pink);
+        box-shadow: var(--lift);
+        translate: -2px -2px;
       }
       .screen {
         display: grid;
@@ -297,8 +373,9 @@
         row-gap: 18px;
         width: 192px;
         padding: 8px 11px;
-        border-radius: 10px;
-        background: #ede6f2;
+        border: var(--bw-sm) solid var(--c-ink);
+        border-radius: 12px;
+        background: var(--c-lav-l);
       }
       .dot {
         height: 40px;
@@ -310,8 +387,9 @@
         width: 22px;
         height: 22px;
         margin: auto;
+        border: var(--bw-sm) solid var(--c-ink);
         border-radius: 50%;
-        background: #fff;
+        background: var(--c-surface);
       }
       .dot.on::after {
         background: var(--pink);
@@ -332,8 +410,8 @@
         min-height: 48px;
         flex: none;
         padding: 0 18px;
-        border: 1px solid var(--line);
-        border-radius: 10px;
+        border: var(--bw-sm) solid var(--c-ink);
+        border-radius: 12px;
       }
       .app small {
         overflow: hidden;
@@ -343,26 +421,34 @@
       }
       .app.head {
         border: 0;
-        background: var(--bg);
+        background: transparent;
+        font-weight: 700;
         min-height: 35px;
       }
       .del {
-        background: #ffe8ea;
-        border-radius: 10px;
+        border: var(--bw-sm) solid var(--c-ink);
+        background: var(--c-err-l);
+        border-radius: 12px;
       }
       .seg {
         display: flex;
-        padding: 1px 3px;
-        border-radius: 99px;
-        background: #f4edf3;
+        gap: 6px;
       }
       .seg button {
         min-height: 40px;
-        padding: 0 24px;
+        padding: 0 20px;
+        border: var(--bw-sm) solid var(--c-ink);
+        border-radius: 12px;
+        background: var(--c-surface);
+        font-weight: 600;
+        transition:
+          translate 0.12s var(--ease-pop),
+          box-shadow 0.12s;
       }
       .seg button.on {
-        background: #fff;
-        border: 1px solid var(--pink);
+        background: var(--pink);
+        translate: -2px -2px;
+        box-shadow: var(--lift-sm);
       }
       footer {
         display: flex;
@@ -374,7 +460,6 @@
       #save {
         width: 175px;
         background: var(--pink);
-        font-weight: 600;
       }
     </style>
   </head>

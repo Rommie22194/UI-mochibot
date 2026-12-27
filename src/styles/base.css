@@ -1,3 +1,6 @@
+@import '@fontsource/mali/500.css';
+@import '@fontsource/mali/600.css';
+@import '@fontsource/mali/700.css';
 @import './tokens.css';
 
 *,
@@ -15,6 +18,7 @@ body {
 body {
   font-family: var(--font);
   font-size: var(--fs-md);
+  font-weight: 500;
   color: var(--c-text);
   background: var(--c-bg);
   -webkit-font-smoothing: antialiased;
@@ -31,6 +35,36 @@ select,
 textarea {
   font: inherit;
   color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--c-blue);
+  outline-offset: 2px;
+}
+
+@keyframes shake {
+  25% {
+    translate: -4px 0;
+  }
+  75% {
+    translate: 4px 0;
+  }
+}
+
+@keyframes pop {
+  40% {
+    scale: 1.08;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 .todo {

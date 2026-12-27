@@ -40,11 +40,23 @@
 }
 .menu {
   position: fixed;
-  inset: auto 10px 2px;
-  padding: 3px 6px;
-  border: 1.5px solid var(--c-line);
-  border-radius: var(--r-sm);
+  inset: auto 14px 8px 10px;
+  padding: 4px 6px;
+  border: var(--bw) solid var(--c-ink);
+  border-radius: var(--r-md);
   background: var(--c-surface);
+  box-shadow: var(--lift);
+  transform-origin: bottom center;
+  animation: menu-in 0.22s var(--ease-pop);
+}
+.menu[hidden] {
+  display: none;
+}
+@keyframes menu-in {
+  from {
+    scale: 0.85;
+    opacity: 0;
+  }
 }
 .stage--browser .menu {
   position: absolute;
@@ -59,23 +71,29 @@
   border: 0;
   border-radius: var(--r-sm);
   background: none;
+  font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color 0.1s,
+    translate 0.1s;
 }
 .menu button::before {
   content: '';
   width: 12px;
   height: 12px;
+  border: var(--bw-sm) solid var(--c-ink);
   border-radius: 50%;
   background: var(--dot);
 }
 .menu button:hover,
 .menu button:focus-visible {
   background: var(--c-pink-l);
+  translate: 3px 0;
 }
 .menu hr {
   margin: 2px 0;
   border: 0;
-  border-top: 1px solid var(--c-line);
+  border-top: var(--bw-sm) dashed var(--c-line);
 }
 .show {
   position: fixed;

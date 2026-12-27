@@ -2,7 +2,7 @@
   display: grid;
   place-items: center;
   height: 100vh;
-  padding: var(--sp-3);
+  padding: var(--sp-3) calc(var(--sp-3) + 6px) calc(var(--sp-3) + 6px) var(--sp-3);
   box-sizing: border-box;
 }
 
@@ -15,9 +15,9 @@
   width: fit-content;
   margin-top: var(--sp-2);
   padding: var(--sp-1) var(--sp-3);
+  border: var(--bw-sm) solid var(--c-ink);
   border-radius: var(--r-pill);
-  background: var(--c-yel-l);
-  color: #9a7a1e;
+  background: var(--c-yel);
   font-size: var(--fs-xs);
   font-weight: 600;
 }
@@ -29,15 +29,18 @@
   gap: var(--sp-4);
   align-items: center;
   padding: var(--sp-4) var(--sp-5);
-  border: 2px solid var(--c-pink);
-  border-top-width: 10px;
+  padding-top: calc(var(--sp-4) + 8px);
+  border: var(--bw) solid var(--c-ink);
   border-radius: var(--r-md);
-  background: var(--c-surface);
+  background:
+    linear-gradient(var(--band, var(--c-pink)) 0 0) top / 100% 12px no-repeat,
+    var(--c-surface);
   box-shadow: var(--shadow);
+  animation: card-in 0.35s var(--ease-pop);
 }
 
 .timer-card--break {
-  border-color: var(--c-mint);
+  --band: var(--c-mint);
 }
 
 .timer-card__kicker {
@@ -81,4 +84,8 @@
   justify-items: center;
   gap: var(--sp-2);
   color: var(--c-sub);
+}
+
+.steady {
+  animation: none;
 }
