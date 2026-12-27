@@ -342,3 +342,216 @@
     white-space: nowrap;
   }
 }
+
+/* Checkers (board 08c) */
+.ck-layout {
+  grid-template-columns: auto minmax(250px, 1fr);
+}
+.ck-play {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ck-play .wam-panel-top {
+  align-self: stretch;
+}
+.ck-turn {
+  padding: 3px 12px;
+  border: var(--bw-sm) solid var(--c-ink);
+  border-radius: var(--r-pill);
+  font-size: 13px;
+  font-weight: 700;
+}
+.ck-turn--player {
+  background: var(--c-pink-l);
+}
+.ck-turn--bot {
+  background: var(--c-lav-l);
+}
+.ck-turn--over {
+  background: var(--c-yel);
+}
+.ck-frame {
+  --cell: clamp(38px, calc((100vh - 330px) / 8), 60px);
+  padding: 10px;
+  border: var(--bw) solid var(--c-ink);
+  border-radius: 16px;
+  background: #e9d9cf;
+  box-shadow: var(--lift);
+}
+.ck-board {
+  display: grid;
+  grid-template-columns: repeat(8, var(--cell));
+  overflow: hidden;
+  border: var(--bw-sm) solid var(--c-ink);
+  border-radius: 6px;
+}
+.ck-cell {
+  position: relative;
+  display: grid;
+  width: var(--cell);
+  height: var(--cell);
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: #fff3ea;
+  font: inherit;
+}
+.ck-cell.is-dark {
+  background: #c9a28e;
+  cursor: pointer;
+}
+.ck-cell:disabled {
+  cursor: default;
+}
+.ck-cell.is-last::after,
+.ck-cell.is-selected::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 4px solid var(--c-yel);
+  border-radius: 6px;
+  pointer-events: none;
+}
+.ck-cell.is-selected::after {
+  border-color: var(--c-ink);
+  box-shadow: inset 0 0 0 3px var(--c-yel);
+}
+.ck-piece {
+  position: relative;
+  display: grid;
+  width: 76%;
+  height: 76%;
+  place-items: center;
+  border: var(--bw-sm) solid var(--c-ink);
+  border-radius: 50%;
+  transition:
+    translate 0.15s var(--ease-pop),
+    box-shadow 0.15s;
+}
+.ck-cell.is-landed .ck-piece {
+  animation: ck-land 0.25s var(--ease-pop);
+}
+.ck-piece::before {
+  content: '';
+  position: absolute;
+  inset: 16%;
+  border: 2.5px solid rgb(255 255 255 / 85%);
+  border-radius: 50%;
+}
+.ck-piece--player {
+  background: var(--c-pink);
+  box-shadow: 0 4px 0 var(--c-pink-d);
+}
+.ck-piece--bot {
+  background: var(--c-lav);
+  box-shadow: 0 4px 0 #8e78e0;
+}
+.ck-cell.can-move:hover .ck-piece,
+.ck-cell.is-selected .ck-piece {
+  translate: 0 -4px;
+  box-shadow: 0 8px 0 var(--c-pink-d);
+}
+.ck-crown {
+  position: relative;
+  color: #fff;
+  font-size: calc(var(--cell) * 0.38);
+  line-height: 1;
+  text-shadow: 0 1px 0 var(--c-ink);
+}
+.ck-dot {
+  width: 34%;
+  height: 34%;
+  border: var(--bw-sm) solid var(--c-ink);
+  border-radius: 50%;
+  background: var(--c-mint);
+  animation: pop 0.9s ease-in-out infinite alternate;
+}
+.ck-cell.is-target:hover .ck-dot {
+  scale: 1.25;
+}
+.ck-hint {
+  margin: 12px 0 0;
+  color: var(--c-sub);
+  font-size: 13px;
+  text-align: center;
+}
+.ck-side__title {
+  font-size: 18px;
+}
+.ck-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.ck-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: var(--bw-sm) solid var(--c-ink);
+  border-radius: 14px;
+}
+.ck-stat strong {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.ck-stat--player {
+  background: var(--c-pink-l);
+}
+.ck-stat--bot {
+  background: var(--c-lav-l);
+}
+.ck-mochi {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+.ck-mochi__art {
+  display: grid;
+  place-items: center;
+}
+.ck-bubble {
+  position: relative;
+  margin: 0;
+  padding: 10px 14px;
+  border: var(--bw-sm) solid var(--c-ink);
+  border-radius: 16px 16px 16px 4px;
+  background: var(--c-surface);
+  font-size: 14px;
+  line-height: 1.45;
+  animation: card-in 0.3s var(--ease-pop);
+}
+.ck-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ck-actions .btn {
+  flex: 1 1 auto;
+  min-height: 40px;
+  padding-inline: 12px;
+  font-size: 14px;
+}
+.ck-rules {
+  padding-top: 10px;
+  border-top: 2px dashed var(--c-line);
+  font-size: 13px;
+}
+.ck-rules ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  color: var(--c-sub);
+  line-height: 1.6;
+}
+@keyframes ck-land {
+  from {
+    scale: 0.6;
+  }
+}
+@media (max-width: 760px) {
+  .ck-layout {
+    grid-template-columns: 1fr;
+  }
+}

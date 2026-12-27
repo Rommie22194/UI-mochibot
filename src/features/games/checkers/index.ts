@@ -1,4 +1,6 @@
 import { Button, h } from '../../../components';
+import { Mochi } from '../../../character';
+import type { Mood } from '../../../services';
 import type { MountGame } from '../registry';
 import {
   applyMove,
@@ -7,63 +9,144 @@ import {
   countPieces,
   createInitialBoard,
   getLegalMovesForSide,
+  type Move,
   pickBotMove,
+  type Side,
 } from './rules';
-
 import { STRINGS } from './strings';
+
+type Line = keyof typeof STRINGS.say;
+
+const START_PIECES = 12;
+const BOT_DELAY_MS = 600;
+
+const MOOD: Record<Line, Mood> = {
+  start: 'happy',
+  thinking: 'thinking',
+  playerCaptured: 'surprised',
+  botCaptured: 'cheer',
+  botKing: 'cheer',
+  playerKing: 'surprised',
+  botStep: 'idle',
+  mustCapture: 'alert',
+  invalid: 'alert',
+  undone: 'happy',
+  playerWin: 'cheer',
+  botWin: 'happy',
+  resigned: 'sad',
+};
+
+const countKings = (board: Board, side: Side) =>
+  board.flat().filter((cell) => cell?.side === side && cell.king).length;
+
+const becameKing = (before: Board, move: Move) =>
+  !before[move.fromRow][move.fromCol]?.king && (move.toRow === 0 || move.toRow === BOARD_SIZE - 1);
 
 export const mount: MountGame = (root, exit) => {
   let board: Board = createInitialBoard();
-  let turn: 'player' | 'bot' = 'player';
+  let turn: Side = 'player';
   let selected: { row: number; col: number } | null = null;
-  let message = '';
-  let winner: 'player' | 'bot' | 'draw' | null = null;
-  let botTimer: number | null = null;
+  let lastMove: Move | null = null;
+  let winner: Side | null = null;
+  let history: Board[] = [];
+  let line: Line = 'start';
+  let botTimer: number | undefined;
 
   const clearBotTimer = () => {
-    if (botTimer !== null) {
-      window.clearTimeout(botTimer);
-      botTimer = null;
-    }
+    window.clearTimeout(botTimer);
+    botTimer = undefined;
   };
 
-  const evaluateGameEnd = (nextBoard: Board, nextTurn: 'player' | 'bot') => {
-    const counts = countPieces(nextBoard);
-    if (counts.bot === 0) {
-      winner = 'player';
-      return true;
-    }
-    if (counts.player === 0) {
-      winner = 'bot';
-      return true;
-    }
-    const nextMoves = getLegalMovesForSide(nextBoard, nextTurn);
-    if (nextMoves.length === 0) {
-      winner = nextTurn === 'bot' ? 'player' : 'bot';
-      return true;
-    }
-    return false;
+  const winnerAfter = (next: Board, toMove: Side): Side | null => {
+    const counts = countPieces(next);
+    if (counts.bot === 0) return 'player';
+    if (counts.player === 0) return 'bot';
+    if (getLegalMovesForSide(next, toMove).length === 0) return toMove === 'bot' ? 'player' : 'bot';
+    return null;
   };
 
-  const scheduleBotTurn = () => {
-    clearBotTimer();
-    botTimer = window.setTimeout(() => {
-      botTimer = null;
-      if (winner || turn !== 'bot') return;
+  const finish = (side: Side) => {
+    winner = side;
+    selected = null;
+    line = side === 'player' ? 'playerWin' : 'botWin';
+  };
 
-      const botMove = pickBotMove(board);
-      if (!botMove) {
-        winner = 'player';
-        render();
+  const botTurn = () => {
+    botTimer = undefined;
+    if (winner || turn !== 'bot') return;
+    const move = pickBotMove(board);
+    if (!move) {
+      finish('player');
+      render();
+      return;
+    }
+    const before = board;
+    board = applyMove(board, move);
+    lastMove = move;
+    turn = 'player';
+    const end = winnerAfter(board, 'player');
+    if (end) finish(end);
+    else if (becameKing(before, move)) line = 'botKing';
+    else line = move.captures.length ? 'botCaptured' : 'botStep';
+    render();
+  };
+
+  const playerMove = (move: Move) => {
+    history.push(board);
+    const before = board;
+    board = applyMove(board, move);
+    lastMove = move;
+    selected = null;
+    const end = winnerAfter(board, 'bot');
+    if (end) {
+      finish(end);
+    } else {
+      turn = 'bot';
+      if (becameKing(before, move)) line = 'playerKing';
+      else line = move.captures.length ? 'playerCaptured' : 'thinking';
+      botTimer = window.setTimeout(botTurn, BOT_DELAY_MS);
+    }
+    render();
+  };
+
+  const clickCell = (row: number, col: number) => {
+    if (winner || turn !== 'player') return;
+    const legal = getLegalMovesForSide(board, 'player');
+
+    if (selected) {
+      const { row: fr, col: fc } = selected;
+      const move = legal.find(
+        (m) => m.fromRow === fr && m.fromCol === fc && m.toRow === row && m.toCol === col,
+      );
+      if (move) {
+        playerMove(move);
         return;
       }
+    }
 
-      board = applyMove(board, botMove);
-      if (!evaluateGameEnd(board, 'player')) {
-        turn = 'player';
-      }
-      render();
-    }, 350);
+    if (board[row][col]?.side === 'player') {
+      const canMove = legal.some((m) => m.fromRow === row && m.fromCol === col);
+      const mustCapture = legal.some((m) => m.captures.length > 0);
+      selected = { row, col };
+      if (!canMove) line = mustCapture ? 'mustCapture' : 'invalid';
+      else if (line === 'mustCapture' || line === 'invalid') line = 'botStep';
+    } else {
+      line = 'invalid';
+    }
+    render();
+  };
+
+  const undo = () => {
+    const previous = history.pop();
+    if (!previous) return;
+    clearBotTimer();
+    board = previous;
+    turn = 'player';
+    selected = null;
+    lastMove = null;
+    winner = null;
+    line = 'undone';
+    render();
   };
 
   const restart = () => {
@@ -71,112 +154,54 @@ export const mount: MountGame = (root, exit) => {
     board = createInitialBoard();
     turn = 'player';
     selected = null;
-    message = '';
+    lastMove = null;
     winner = null;
+    history = [];
+    line = 'start';
     render();
   };
 
-  const handleCellClick = (row: number, col: number) => {
-    if (winner || turn !== 'player') return;
-
-    const legalMoves = getLegalMovesForSide(board, 'player');
-    const mustCapture = legalMoves.some((m) => m.captures.length > 0);
-
-    if (selected) {
-      const chosenMove = legalMoves.find(
-        (m) =>
-          m.fromRow === selected!.row &&
-          m.fromCol === selected!.col &&
-          m.toRow === row &&
-          m.toCol === col,
-      );
-
-      if (chosenMove) {
-        board = applyMove(board, chosenMove);
-        selected = null;
-        message = '';
-
-        if (!evaluateGameEnd(board, 'bot')) {
-          turn = 'bot';
-          scheduleBotTurn();
-        }
-        render();
-        return;
-      }
-    }
-
-    const cell = board[row][col];
-    if (cell && cell.side === 'player') {
-      const pieceMoves = legalMoves.filter((m) => m.fromRow === row && m.fromCol === col);
-      if (pieceMoves.length === 0 && mustCapture) {
-        message = STRINGS.mustCaptureHint;
-      } else {
-        message = '';
-      }
-      selected = { row, col };
-      render();
-      return;
-    }
-
-    message = STRINGS.invalidMove;
+  const resign = () => {
+    clearBotTimer();
+    winner = 'bot';
+    selected = null;
+    line = 'resigned';
     render();
   };
 
-  const render = () => {
-    const counts = countPieces(board);
-    const legalMoves = turn === 'player' && !winner ? getLegalMovesForSide(board, 'player') : [];
+  const renderBoard = () => {
+    const legal = turn === 'player' && !winner ? getLegalMovesForSide(board, 'player') : [];
     const targets = new Set(
       selected
-        ? legalMoves
+        ? legal
             .filter((m) => m.fromRow === selected!.row && m.fromCol === selected!.col)
             .map((m) => `${m.toRow},${m.toCol}`)
         : [],
     );
-
-    const header = h(
-      'div',
-      {
-        style:
-          'display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;',
-      },
-      h(
-        'div',
-        {},
-        h('h2', { style: 'margin:0;' }, STRINGS.title),
-        h('small', {}, STRINGS.statusCounts(counts.player, counts.bot)),
-      ),
-      h(
-        'div',
-        { style: 'display:flex;gap:8px;' },
-        Button(STRINGS.restart, restart, { kind: 'ghost' }),
-        Button(STRINGS.backToGames, exit, { kind: 'ghost' }),
-      ),
+    const movable = new Set(legal.map((m) => `${m.fromRow},${m.fromCol}`));
+    const lastSquares = new Set(
+      lastMove
+        ? [`${lastMove.fromRow},${lastMove.fromCol}`, `${lastMove.toRow},${lastMove.toCol}`]
+        : [],
     );
-
-    const statusText = winner
-      ? winner === 'player'
-        ? STRINGS.winTitle
-        : winner === 'bot'
-          ? STRINGS.loseTitle
-          : STRINGS.drawTitle
-      : turn === 'player'
-        ? STRINGS.turnPlayer
-        : STRINGS.turnBot;
 
     const cells: HTMLElement[] = [];
     for (let r = 0; r < BOARD_SIZE; r++) {
       for (let c = 0; c < BOARD_SIZE; c++) {
-        const dark = (r + c) % 2 === 1;
+        const key = `${r},${c}`;
         const piece = board[r][c];
-        const isSelected = selected?.row === r && selected?.col === c;
-        const isTarget = targets.has(`${r},${c}`);
-
-        const bg = isTarget ? '#86efac' : isSelected ? '#fde047' : dark ? '#475569' : '#f1f5f9';
+        const dark = (r + c) % 2 === 1;
+        const classes = ['ck-cell', dark ? 'is-dark' : 'is-light'];
+        if (selected?.row === r && selected?.col === c) classes.push('is-selected');
+        else if (lastSquares.has(key)) classes.push('is-last');
+        if (lastMove && lastMove.toRow === r && lastMove.toCol === c) classes.push('is-landed');
+        if (targets.has(key)) classes.push('is-target');
+        if (movable.has(key) && !selected) classes.push('can-move');
 
         const label = piece
-          ? `${piece.side === 'player' ? '🔴' : '⚪'}${piece.king ? STRINGS.kingBadge : ''}`
-          : isTarget
-            ? '•'
+          ? `${piece.side === 'player' ? 'หมากของคุณ' : 'หมากของ Mochi'}${piece.king ? ' (ฮอส)' : ''}`
+          : targets.has(key)
+            ? 'ช่องที่เดินได้'
             : '';
 
         cells.push(
@@ -184,47 +209,113 @@ export const mount: MountGame = (root, exit) => {
             'button',
             {
               type: 'button',
-              style: `width:48px;height:48px;min-width:44px;min-height:44px;border:1px solid #94a3b8;background:${bg};font-size:1.15rem;display:flex;align-items:center;justify-content:center;cursor:${dark ? 'pointer' : 'default'};padding:0;`,
-              onclick: () => handleCellClick(r, c),
+              class: classes.join(' '),
+              disabled: !dark,
+              'aria-label': label || undefined,
+              onclick: () => clickCell(r, c),
             },
-            label,
+            piece
+              ? h(
+                  'span',
+                  { class: `ck-piece ck-piece--${piece.side}` },
+                  piece.king ? h('span', { class: 'ck-crown' }, '♛') : '',
+                )
+              : targets.has(key)
+                ? h('span', { class: 'ck-dot' })
+                : '',
           ),
         );
       }
     }
+    return h('div', { class: 'ck-board', role: 'grid' }, ...cells);
+  };
 
-    const grid = h(
+  const render = () => {
+    const counts = countPieces(board);
+    const status = winner
+      ? STRINGS.gameOver
+      : turn === 'player'
+        ? STRINGS.turnPlayer
+        : STRINGS.turnBot;
+
+    const header = h(
       'div',
-      {
-        style:
-          'display:grid;grid-template-columns:repeat(8, 48px);gap:0;border:2px solid #334155;width:fit-content;margin:10px auto;',
-      },
-      ...cells,
+      { class: 'wam-header' },
+      h(
+        'div',
+        {},
+        h('h2', { class: 'wam-title' }, STRINGS.title),
+        h('p', { class: 'wam-subtitle' }, STRINGS.subtitle),
+      ),
+      Button(STRINGS.backToGames, exit, { kind: 'ghost' }),
     );
 
-    const endBanner = winner
-      ? h(
+    const playPanel = h(
+      'section',
+      { class: 'wam-play-panel ck-play' },
+      h(
+        'div',
+        { class: 'wam-panel-top' },
+        h('strong', {}, STRINGS.title),
+        h(
+          'span',
+          { class: `ck-turn ck-turn--${winner ? 'over' : turn}`, 'aria-live': 'polite' },
+          status,
+        ),
+      ),
+      h('div', { class: 'ck-frame' }, renderBoard()),
+      h('p', { class: 'ck-hint' }, STRINGS.boardHint),
+    );
+
+    const sidePanel = h(
+      'aside',
+      { class: 'wam-side-panel ck-side' },
+      h('strong', { class: 'ck-side__title' }, STRINGS.statusTitle),
+      h(
+        'div',
+        { class: 'ck-stats' },
+        h(
           'div',
-          {
-            style:
-              'display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;',
-          },
-          h('strong', {}, statusText),
-          Button(STRINGS.restart, restart),
-        )
-      : '';
+          { class: 'ck-stat ck-stat--player' },
+          h('span', { class: 'wam-stat-label' }, STRINGS.yourPieces),
+          h('strong', {}, STRINGS.yourStat(counts.player, START_PIECES - counts.bot)),
+        ),
+        h(
+          'div',
+          { class: 'ck-stat ck-stat--bot' },
+          h('span', { class: 'wam-stat-label' }, STRINGS.mochiPieces),
+          h('strong', {}, STRINGS.mochiStat(counts.bot, countKings(board, 'bot'))),
+        ),
+      ),
+      h(
+        'div',
+        { class: 'ck-mochi' },
+        h('div', { class: 'ck-mochi__art' }, Mochi(MOOD[line], 96)),
+        h('p', { class: 'ck-bubble', 'aria-live': 'polite' }, STRINGS.say[line]),
+      ),
+      h(
+        'div',
+        { class: 'ck-actions' },
+        Button(STRINGS.undo, undo, { kind: 'ghost', disabled: history.length === 0 }),
+        winner
+          ? Button(STRINGS.playAgain, restart)
+          : Button(STRINGS.restart, restart, { kind: 'secondary' }),
+        Button(STRINGS.resign, resign, { kind: 'ghost', disabled: !!winner }),
+      ),
+      h(
+        'div',
+        { class: 'ck-rules' },
+        h('strong', {}, STRINGS.rulesTitle),
+        h('ul', {}, ...STRINGS.rules.map((rule) => h('li', {}, rule))),
+      ),
+    );
 
     root.replaceChildren(
       h(
         'div',
-        { style: 'padding:16px;max-width:460px;margin:0 auto;' },
+        { class: 'wam-screen' },
         header,
-        h('div', { style: 'text-align:center;font-weight:600;' }, statusText),
-        grid,
-        message
-          ? h('div', { style: 'text-align:center;color:#b91c1c;margin-top:6px;' }, message)
-          : '',
-        endBanner,
+        h('div', { class: 'wam-layout ck-layout' }, playPanel, sidePanel),
       ),
     );
   };
