@@ -35,10 +35,12 @@ function panel(): HTMLElement {
         void emit('reminder:due', {
           reminder: {
             id: 'demo',
-            title: 'ดื่มน้ำ',
+            title: 'อย่าลืมดื่มน้ำนะ!',
             preset: 'drink-water',
-            at: new Date().toISOString(),
-            repeat: 'once',
+            time: new Date().toTimeString().slice(0, 5),
+            days: [],
+            date: null,
+            sound: true,
             enabled: true,
           },
           muted: demo.get().deviceMuted,
@@ -47,12 +49,29 @@ function panel(): HTMLElement {
     ),
     Button(
       'จับเวลา: เข้าช่วงพัก',
-      () => void emit('timer:phase', { phase: 'break', round: 1, rounds: timer.rounds }),
+      () =>
+        void emit('timer:phase', {
+          phase: 'break',
+          round: 1,
+          rounds: timer.rounds,
+          label: timer.label,
+          secondsLeft: timer.breakMinutes * 60,
+          totalSeconds: timer.breakMinutes * 60,
+          breakMinutes: timer.breakMinutes,
+          paused: false,
+          sound: timer.sound,
+          showPopup: true,
+        }),
       { kind: 'secondary' },
     ),
-    Button('จับเวลา: ครบทุกรอบ', () => void emit('timer:done', { rounds: timer.rounds }), {
-      kind: 'secondary',
-    }),
+    Button(
+      'จับเวลา: ครบทุกรอบ',
+      () =>
+        void emit('timer:done', { rounds: timer.rounds, label: timer.label, sound: timer.sound }),
+      {
+        kind: 'secondary',
+      },
+    ),
   );
 }
 

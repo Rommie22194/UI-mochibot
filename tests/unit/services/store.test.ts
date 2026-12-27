@@ -9,8 +9,9 @@ describe('store', () => {
   });
 
   it('keeps what was written', () => {
-    write('timer', { focusMinutes: 50, breakMinutes: 10, rounds: 2 });
-    expect(read('timer')).toEqual({ focusMinutes: 50, breakMinutes: 10, rounds: 2 });
+    const timer = { ...DEFAULTS.timer, focusMinutes: 50, breakMinutes: 10, rounds: 2 };
+    write('timer', timer);
+    expect(read('timer')).toEqual(timer);
   });
 
   it('does not let callers mutate the defaults', () => {

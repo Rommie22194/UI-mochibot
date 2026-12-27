@@ -1,12 +1,28 @@
 import type { Reminder, TimerPhase } from './contracts';
+
+export interface TimerStatus {
+  phase: TimerPhase;
+  round: number;
+  rounds: number;
+  label: string;
+  secondsLeft: number;
+  totalSeconds: number;
+  breakMinutes: number;
+  paused: boolean;
+  sound: boolean;
+  showPopup: boolean;
+}
 import type { StoreShape } from './store';
 import { inTauri } from './tauri';
 
 export interface EventMap {
   'reminder:due': { reminder: Reminder; muted: boolean };
-  'timer:tick': { phase: TimerPhase; round: number; rounds: number; secondsLeft: number };
-  'timer:phase': { phase: TimerPhase; round: number; rounds: number };
-  'timer:done': { rounds: number };
+  'timer:tick': TimerStatus;
+  'timer:phase': TimerStatus;
+  'timer:done': { rounds: number; label: string; sound: boolean };
+  'timer:stopped': Record<string, never>;
+  /** Sent by the popup to the timer, which runs in the reminders window. */
+  'timer:control': { action: 'pause' | 'resume' | 'stop' | 'skip-break' };
   'settings:changed': { key: keyof StoreShape };
 }
 export type EventName = keyof EventMap;

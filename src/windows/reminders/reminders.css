@@ -1,0 +1,164 @@
+.reminders {
+  display: grid;
+  gap: var(--sp-4);
+  max-width: 760px;
+}
+
+.reminders [hidden] {
+  display: none !important;
+}
+
+.reminders .segmented {
+  justify-self: start;
+}
+
+.tab {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.section-title {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--c-text);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  align-items: flex-start;
+}
+
+.form-row--center {
+  align-items: center;
+}
+
+.form-row > .field {
+  flex: 1 1 140px;
+}
+
+.form-row > .field:first-child {
+  flex-grow: 3;
+}
+
+.muted {
+  color: var(--c-sub);
+  font-size: var(--fs-sm);
+}
+
+.push {
+  margin-left: auto;
+}
+
+.banner {
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-sm);
+  font-weight: 700;
+}
+
+.banner--error {
+  border: 1.5px solid var(--c-err);
+  background: var(--c-err-l);
+  color: var(--c-err);
+}
+
+.days {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.day {
+  width: var(--tap);
+  height: var(--tap);
+  border: 1.5px solid var(--c-line);
+  border-radius: 50%;
+  background: var(--c-surface);
+  color: var(--c-sub);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.day[aria-pressed='true'] {
+  border-color: var(--c-pink);
+  background: var(--c-pink);
+  color: #fff;
+}
+
+.reminders hr {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--c-line);
+}
+
+.reminder-list {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.reminder-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-4);
+  border-left: 6px solid var(--accent);
+  border-radius: var(--r-sm);
+  background: var(--c-bg);
+}
+
+.reminder-row__text {
+  display: grid;
+  flex: 1;
+}
+
+.reminder-row__text small {
+  color: var(--c-sub);
+}
+
+.empty {
+  color: var(--c-sub);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  min-height: 52px;
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-sm);
+  background: var(--c-bg);
+  font-weight: 600;
+}
+
+.option__input {
+  max-width: 260px;
+  text-align: right;
+}
+
+.running {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1.5px solid var(--c-mint);
+  border-radius: var(--r-sm);
+  background: var(--c-mint-l);
+}
+
+.running__text {
+  display: grid;
+  flex: 1;
+}
+
+.running__clock {
+  font-size: var(--fs-xl);
+}
