@@ -17,11 +17,11 @@
         "title": "MochiBot",
         "url": "src/windows/character/index.html",
         "width": 260,
-        "height": 300,
+        "height": 400,
         "transparent": true,
         "decorations": false,
         "alwaysOnTop": true,
-        "skipTaskbar": true,
+        "skipTaskbar": false,
         "resizable": false,
         "shadow": false
       },

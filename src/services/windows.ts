@@ -22,6 +22,12 @@ export async function closeWindow(name: WindowName): Promise<void> {
   if (window.name === name) window.close();
 }
 
+export async function minimizeWindow(name: WindowName): Promise<void> {
+  if (!inTauri) return;
+  const { WebviewWindow } = await import('@tauri-apps/api/webviewWindow');
+  await (await WebviewWindow.getByLabel(name))?.minimize();
+}
+
 export async function quitApp(): Promise<void> {
   if (inTauri) {
     const { invoke } = await import('@tauri-apps/api/core');
